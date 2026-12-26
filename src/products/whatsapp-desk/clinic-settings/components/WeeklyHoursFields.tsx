@@ -34,13 +34,13 @@ export function WeeklyHoursFields({ weeklyHours, onChange }: WeeklyHoursFieldsPr
               />
               {dayHours ? (
                 // Hours are read from left to right in Hebrew as well
-                <div dir="ltr" className="flex items-center gap-1.5">
+                <div dir="ltr" className="flex items-center gap-1.5 max-lg:w-full max-lg:pb-1">
                   <SelectField
                     label={translate('admin.clinicSettings.opensAt', { weekday: weekdayName })}
                     value={dayHours.opensAt}
                     options={timeOptions}
                     onChange={(opensAt) => changeDay({ ...dayHours, opensAt })}
-                    className="w-24"
+                    className="max-lg:flex-1 lg:w-24"
                   />
                   –
                   <SelectField
@@ -48,7 +48,7 @@ export function WeeklyHoursFields({ weeklyHours, onChange }: WeeklyHoursFieldsPr
                     value={dayHours.closesAt}
                     options={timeOptions}
                     onChange={(closesAt) => changeDay({ ...dayHours, closesAt })}
-                    className="w-24"
+                    className="max-lg:flex-1 lg:w-24"
                   />
                 </div>
               ) : (

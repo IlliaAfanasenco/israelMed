@@ -1,15 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { signIn } from './sign-in';
 
 /** The demo conversations and the demo request belong to Palm Dental Center. */
 const foreignClinicId = 'palm-dental-center';
-
-async function signIn(page: Page, email: string) {
-  await page.goto('/admin/sign-in');
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password').fill('browser-tests-password');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).not.toHaveURL(/sign-in/);
-}
 
 test('an operator cannot open the conversations and requests of another clinic', async ({ browser, baseURL }) => {
   const administratorPage = await (await browser.newContext({ baseURL })).newPage();
@@ -37,7 +30,17 @@ test('an operator cannot open the conversations and requests of another clinic',
     expect(html).not.toContain('Maccabi?');
   }
 
-  for (const path of [foreignChatUrl, '/admin/clinics', '/admin/auto-replies', '/admin/shared-auto-replies', '/admin/connection']) {
+  const closedPaths = [
+    foreignChatUrl,
+    '/admin/clinics',
+    '/admin/auto-replies',
+    '/admin/shared-auto-replies',
+    '/admin/connection',
+    '/admin/clinic',
+    '/admin/staff',
+    '/admin/journal',
+  ];
+  for (const path of closedPaths) {
     const response = await page.request.get(path);
     expect(response.status()).toBe(404);
     expect(await response.text()).not.toContain('Maccabi?');

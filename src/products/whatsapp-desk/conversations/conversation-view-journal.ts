@@ -1,8 +1,10 @@
 import 'server-only';
-import { and, eq, gt, isNull } from 'drizzle-orm';
+import { and, desc, eq, gt, isNull } from 'drizzle-orm';
 import { database } from '@/core/database/client';
-import { conversationViews } from '@/core/database/schema';
+import { clinics, conversationViews, staffAccounts } from '@/core/database/schema';
 import type { StaffMember } from '../authentication/staff.types';
+
+const JOURNAL_LIMIT = 200;
 
 /** The admin panel reloads itself every few seconds: one visit must not fill the journal. */
 const REPEAT_INTERVAL_IN_MS = 15 * 60 * 1000;
@@ -33,4 +35,22 @@ export async function recordConversationView(
   await database
     .insert(conversationViews)
     .values({ id: crypto.randomUUID(), accountId: staff.id, clinicId, conversationId, createdAt: now });
+}
+
+/** The latest records, for the journal of the platform administrator. Patients are not named here. */
+export async function getConversationViews() {
+  return database
+    .select({
+      id: conversationViews.id,
+      staffName: staffAccounts.name,
+      staffEmail: staffAccounts.email,
+      clinicName: clinics.name,
+      conversationId: conversationViews.conversationId,
+      createdAt: conversationViews.createdAt,
+    })
+    .from(conversationViews)
+    .innerJoin(staffAccounts, eq(staffAccounts.id, conversationViews.accountId))
+    .innerJoin(clinics, eq(clinics.id, conversationViews.clinicId))
+    .orderBy(desc(conversationViews.createdAt))
+    .limit(JOURNAL_LIMIT);
 }

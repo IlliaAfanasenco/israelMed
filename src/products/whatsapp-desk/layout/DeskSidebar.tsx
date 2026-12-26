@@ -1,8 +1,22 @@
 'use client';
 
 import clsx from 'clsx';
-import { Bot, BotMessageSquare, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap, Settings2 } from 'lucide-react';
+import {
+  Bot,
+  BotMessageSquare,
+  Building2,
+  CalendarDays,
+  KeyRound,
+  LayoutDashboard,
+  LogOut,
+  MessagesSquare,
+  PlugZap,
+  ScrollText,
+  Settings2,
+  Users,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useEffect, useRef } from 'react';
 import { brand } from '@/config/brand';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
@@ -16,9 +30,12 @@ const navigationItems = [
   { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays, scope: 'clinic' },
   { href: '/admin/clinic', labelKey: 'clinicSettings', Icon: Settings2, scope: 'clinicManager' },
   { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot, scope: 'clinicManager' },
+  { href: '/admin/staff', labelKey: 'staff', Icon: Users, scope: 'staffManager' },
   { href: '/admin/clinics', labelKey: 'clinics', Icon: Building2, scope: 'platform' },
   { href: '/admin/shared-auto-replies', labelKey: 'sharedAutoReplies', Icon: BotMessageSquare, scope: 'platform' },
   { href: '/admin/connection', labelKey: 'connection', Icon: PlugZap, scope: 'platform' },
+  { href: '/admin/journal', labelKey: 'journal', Icon: ScrollText, scope: 'platform' },
+  { href: '/admin/password', labelKey: 'password', Icon: KeyRound, scope: 'everybody' },
 ] as const;
 
 interface DeskSidebarProps {
@@ -37,6 +54,13 @@ export function DeskSidebar({
 }: DeskSidebarProps) {
   const translate = useTranslations('admin.navigation');
   const pathname = usePathname();
+  const currentLinkRef = useRef<HTMLAnchorElement>(null);
+
+  // On a phone the menu is one long row: show the part with the open page
+  useEffect(() => {
+    currentLinkRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
+
   const counters: Partial<Record<(typeof navigationItems)[number]['labelKey'], number>> = {
     conversations: waitingConversationCount,
     appointments: newAppointmentCount,
@@ -46,12 +70,14 @@ export function DeskSidebar({
   const visibleScopes = {
     clinic: clinicName !== undefined,
     clinicManager: clinicName !== undefined && role !== 'operator',
+    staffManager: role !== 'operator',
     platform: role === 'platformAdministrator',
+    everybody: true,
   };
   const visibleItems = navigationItems.filter(({ scope }) => visibleScopes[scope]);
 
   return (
-    <aside className="flex shrink-0 flex-col border-line bg-surface max-lg:border-b lg:w-58 lg:border-e">
+    <aside className="flex shrink-0 flex-col border-line bg-surface max-lg:border-b lg:w-62 lg:border-e">
       <div className="flex items-center gap-2 px-4 py-3 lg:py-3.5">
         <ToothPinLogo className="h-7" />
         <span className="heading-tight text-base font-bold">{brand.whatsappDeskName}</span>
@@ -73,6 +99,7 @@ export function DeskSidebar({
             return (
               <li key={href}>
                 <Link
+                  ref={isCurrent ? currentLinkRef : undefined}
                   href={href}
                   aria-current={isCurrent ? 'page' : undefined}
                   className={clsx(

@@ -290,7 +290,10 @@
       "clinics": "מרפאות",
       "sharedAutoReplies": "מענה אוטומטי משותף",
       "autoReplies": "מענה אוטומטי",
+      "staff": "צוות",
       "connection": "חיבור WhatsApp",
+      "journal": "יומן צפיות",
+      "password": "הסיסמה שלי",
       "signOut": "יציאה"
     },
     "clinics": {
@@ -459,6 +462,65 @@
       "settings": "הגדרות משותפות לכל המספרים",
       "filled": "מולא",
       "empty": "ריק"
+    },
+    "staff": {
+      "platformDescription": "מנהלים ונציגים של כל המרפאות.",
+      "clinicDescription": "הנציגים רואים את בקשות התור והשיחות של המרפאה שלכם.",
+      "empty": "עדיין אין נציגים.",
+      "addPerson": "איש צוות חדש",
+      "addOperator": "נציג חדש",
+      "name": "שם",
+      "email": "אימייל",
+      "role": "תפקיד",
+      "clinic": "מרפאה",
+      "add": "הוספה",
+      "roles": {
+        "operator": "נציג",
+        "clinicAdministrator": "מנהל מרפאה",
+        "platformAdministrator": "מנהל הפלטפורמה"
+      },
+      "you": "זה החשבון שלכם",
+      "active": "פעיל",
+      "inactive": "מושבת",
+      "passwordNotChanged": "סיסמה זמנית",
+      "savePosition": "שמירת התפקיד",
+      "resetPassword": "איפוס סיסמה",
+      "resetQuestion": "לאפס את הסיסמה של {name}? החשבון ינותק מכל המכשירים.",
+      "switchOff": "השבתה",
+      "switchOn": "הפעלה",
+      "temporaryPassword": "סיסמה זמנית",
+      "temporaryPasswordHint": "מוצגת פעם אחת בלבד. מסרו אותה לאיש הצוות: אחרי הכניסה יהיה צריך לבחור סיסמה אישית.",
+      "copy": "העתקה",
+      "copied": "הועתק",
+      "passwordSaved": "שמרתי את הסיסמה",
+      "errors": {
+        "invalidData": "בדקו את השם ואת האימייל.",
+        "emailTaken": "כבר קיים חשבון עם האימייל הזה.",
+        "lastPlatformAdministrator": "זה מנהל הפלטפורמה האחרון.",
+        "notFound": "איש הצוות לא נמצא."
+      }
+    },
+    "journal": {
+      "description": "מתי מנהלי הפלטפורמה פתחו שיחות של מרפאות. צפייה חוזרת בתוך 15 דקות לא נרשמת.",
+      "empty": "אף אחד עוד לא פתח את השיחות.",
+      "list": "רשימת שיחות",
+      "chat": "שיחה"
+    },
+    "password": {
+      "description": "אחרי השינוי תנותקו ממכשירים אחרים.",
+      "temporaryDescription": "נכנסתם עם סיסמה זמנית. בחרו סיסמה משלכם כדי לפתוח את לוח הניהול.",
+      "current": "הסיסמה הנוכחית",
+      "new": "סיסמה חדשה, לפחות {length} תווים",
+      "repeat": "הסיסמה החדשה שוב",
+      "save": "שינוי הסיסמה",
+      "back": "חזרה",
+      "errors": {
+        "wrongPassword": "הסיסמה הנוכחית שגויה.",
+        "wrongLength": "הסיסמה החדשה חייבת לכלול לפחות {length} תווים.",
+        "notRepeated": "הסיסמאות החדשות אינן זהות.",
+        "samePassword": "בחרו סיסמה שונה מהנוכחית.",
+        "tooManyAttempts": "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות."
+      }
     }
   }
 }

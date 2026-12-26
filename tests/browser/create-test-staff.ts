@@ -9,12 +9,15 @@ if (!process.env.DATABASE_URL?.endsWith('browser-tests.db')) throw new Error('Th
 const password = 'browser-tests-password';
 
 await createPlatformAdministrator({ email: 'admin@example.com', name: 'Test Admin', password });
-await database.insert(staffAccounts).values({
-  id: crypto.randomUUID(),
-  email: 'cedar@example.com',
-  name: 'Cedar Operator',
-  passwordHash: await hashPassword(password),
-  role: 'operator',
-  clinicId: 'cedar-dental-studio',
-  createdAt: new Date(),
-});
+const passwordHash = await hashPassword(password);
+const cedarAccount = { passwordHash, clinicId: 'cedar-dental-studio', createdAt: new Date() };
+await database.insert(staffAccounts).values([
+  { ...cedarAccount, id: crypto.randomUUID(), email: 'cedar@example.com', name: 'Cedar Operator', role: 'operator' },
+  {
+    ...cedarAccount,
+    id: crypto.randomUUID(),
+    email: 'cedar-admin@example.com',
+    name: 'Cedar Administrator',
+    role: 'clinicAdministrator',
+  },
+]);

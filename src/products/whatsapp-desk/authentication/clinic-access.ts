@@ -6,6 +6,7 @@ import { cache } from 'react';
 import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import type { Clinic } from '@/core/clinics/clinic.types';
 import { redirect } from '@/i18n/navigation';
+import type { ManagedStaff } from './staff-repository';
 import type { StaffMember } from './staff.types';
 import { requireStaff } from './staff-session';
 
@@ -41,6 +42,14 @@ export async function requireClinicManager(formClinicId?: string): Promise<{ sta
   if (access.staff.role === 'operator') notFound();
   if (formClinicId !== undefined && formClinicId !== access.clinic.id) notFound();
   return access;
+}
+
+/** For the accounts of other people. `managedStaff` must be passed to every query. */
+export async function requireStaffManager(): Promise<{ staff: StaffMember; managedStaff: ManagedStaff }> {
+  const staff = await requireStaff();
+  if (staff.role === 'platformAdministrator') return { staff, managedStaff: 'everybody' };
+  if (staff.role !== 'clinicAdministrator' || !staff.clinicId) notFound();
+  return { staff, managedStaff: { operatorsOfClinicId: staff.clinicId } };
 }
 
 /** For pages and actions that concern all clinics. Other people see "Page not found". */

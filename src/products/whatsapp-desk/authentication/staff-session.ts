@@ -14,10 +14,20 @@ const getSignedInStaff = cache(async (): Promise<StaffMember | undefined> => {
   return key ? findStaffBySession(key) : undefined;
 });
 
-/** Call it at the start of every admin page and every admin action: hiding a page is not protection. */
-export async function requireStaff(): Promise<StaffMember> {
+/** Only for the page where a password is changed: it must open with a temporary password too. */
+export async function requireSignedInStaff(): Promise<StaffMember> {
   const staff = await getSignedInStaff();
   return staff ?? redirect({ href: '/admin/sign-in', locale: await getLocale() });
+}
+
+/**
+ * Every admin page and every admin action starts with this check, directly or through `clinic-access.ts`:
+ * hiding a page is not protection. A person with a temporary password can only change it.
+ */
+export async function requireStaff(): Promise<StaffMember> {
+  const staff = await requireSignedInStaff();
+  if (staff.mustChangePassword) redirect({ href: '/admin/password', locale: await getLocale() });
+  return staff;
 }
 
 export async function startStaffSession(accountId: string): Promise<void> {

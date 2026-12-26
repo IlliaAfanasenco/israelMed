@@ -290,7 +290,10 @@
       "clinics": "Clinics",
       "sharedAutoReplies": "Shared auto-replies",
       "autoReplies": "Auto-replies",
+      "staff": "Staff",
       "connection": "WhatsApp connection",
+      "journal": "Journal",
+      "password": "My password",
       "signOut": "Sign out"
     },
     "clinics": {
@@ -459,6 +462,65 @@
       "settings": "Settings shared by all numbers",
       "filled": "Filled in",
       "empty": "Empty"
+    },
+    "staff": {
+      "platformDescription": "Administrators and operators of all clinics.",
+      "clinicDescription": "Operators see the appointments and conversations of your clinic.",
+      "empty": "No operators yet.",
+      "addPerson": "New person",
+      "addOperator": "New operator",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "clinic": "Clinic",
+      "add": "Add",
+      "roles": {
+        "operator": "Operator",
+        "clinicAdministrator": "Clinic administrator",
+        "platformAdministrator": "Platform administrator"
+      },
+      "you": "This is you",
+      "active": "Active",
+      "inactive": "Switched off",
+      "passwordNotChanged": "Temporary password",
+      "savePosition": "Save the role",
+      "resetPassword": "Reset the password",
+      "resetQuestion": "Reset the password of {name}? The person will be signed out on all devices.",
+      "switchOff": "Switch off",
+      "switchOn": "Switch on",
+      "temporaryPassword": "Temporary password",
+      "temporaryPasswordHint": "It is shown only once. Give it to the person: after signing in they will have to choose their own.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "passwordSaved": "I have saved it",
+      "errors": {
+        "invalidData": "Check the name and the email.",
+        "emailTaken": "There is already an account with this email.",
+        "lastPlatformAdministrator": "This is the last platform administrator.",
+        "notFound": "This person was not found."
+      }
+    },
+    "journal": {
+      "description": "When platform administrators opened the conversations of a clinic. Repeated views within 15 minutes are not recorded.",
+      "empty": "Nobody has opened the conversations yet.",
+      "list": "Chat list",
+      "chat": "Chat"
+    },
+    "password": {
+      "description": "After the change you will be signed out on other devices.",
+      "temporaryDescription": "You have signed in with a temporary password. Choose your own to open the admin panel.",
+      "current": "Current password",
+      "new": "New password, at least {length} characters",
+      "repeat": "Repeat the new password",
+      "save": "Change the password",
+      "back": "Back",
+      "errors": {
+        "wrongPassword": "The current password is wrong.",
+        "wrongLength": "The new password must have at least {length} characters.",
+        "notRepeated": "The new passwords are different.",
+        "samePassword": "Choose a password different from the current one.",
+        "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+      }
     }
   }
 }

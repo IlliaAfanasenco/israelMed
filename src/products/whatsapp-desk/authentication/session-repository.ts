@@ -33,6 +33,7 @@ export async function findStaffBySession(key: string): Promise<StaffMember | und
       name: staffAccounts.name,
       role: staffAccounts.role,
       clinicId: staffAccounts.clinicId,
+      mustChangePassword: staffAccounts.mustChangePassword,
     })
     .from(staffSessions)
     .innerJoin(staffAccounts, eq(staffAccounts.id, staffSessions.accountId))
