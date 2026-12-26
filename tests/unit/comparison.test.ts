@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { telAvivClinics } from '@/core/clinics/catalog/tel-aviv-clinics';
-import type { SpokenLanguageId } from '@/core/clinics/clinic.types';
+import type { Clinic, SpokenLanguageId } from '@/core/clinics/clinic.types';
 import { hasDifference, type ComparisonRow } from '@/products/clinic-search/comparison/comparison-rows';
 
-const [cedar, olive] = telAvivClinics as [(typeof telAvivClinics)[0], (typeof telAvivClinics)[0]];
+const createClinic = (languages: SpokenLanguageId[]) => ({ languages }) as Clinic;
+const cedar = createClinic(['hebrew', 'english', 'russian']);
+const olive = createClinic(['hebrew', 'english', 'french']);
 const speaks = (id: SpokenLanguageId): ComparisonRow => ({
   id,
   label: id,

@@ -1,26 +1,43 @@
-import { beerShevaClinics } from './catalog/beer-sheva-clinics';
-import { haifaClinics } from './catalog/haifa-clinics';
-import { jerusalemClinics } from './catalog/jerusalem-clinics';
-import { netanyaClinics } from './catalog/netanya-clinics';
-import { telAvivClinics } from './catalog/tel-aviv-clinics';
+import 'server-only';
+import { and, asc, eq, inArray } from 'drizzle-orm';
+import { database } from '@/core/database/client';
+import { clinics } from '@/core/database/schema';
 import type { Clinic } from './clinic.types';
 
-/**
- * Fictional demo clinics, in the order used by the "Recommended" sorting.
- * To move clinics to the database, change only the functions below: they are already asynchronous.
- */
-const demoClinics: Clinic[] = [
-  ...telAvivClinics,
-  ...jerusalemClinics,
-  ...haifaClinics,
-  ...netanyaClinics,
-  ...beerShevaClinics,
-];
-
-export async function getAllClinics(): Promise<Clinic[]> {
-  return demoClinics;
+function toClinic(row: typeof clinics.$inferSelect): Clinic {
+  return {
+    id: row.id,
+    name: row.name,
+    cityId: row.cityId,
+    address: row.address,
+    location: { latitude: row.latitude, longitude: row.longitude },
+    rating: row.rating,
+    reviewCount: row.reviewCount,
+    photoUrl: row.photoUrl,
+    treatments: row.treatments,
+    healthFunds: row.healthFunds,
+    languages: row.languages,
+    weeklyHours: row.weeklyHours,
+  };
 }
 
-export async function findClinicById(clinicId: string): Promise<Clinic | undefined> {
-  return demoClinics.find((clinic) => clinic.id === clinicId);
+/** What patients can find and book, in the order used by the "Recommended" sorting. */
+export async function getPublishedClinics(): Promise<Clinic[]> {
+  const rows = await database.select().from(clinics).where(eq(clinics.isPublished, true)).orderBy(asc(clinics.sortOrder));
+  return rows.map(toClinic);
+}
+
+export async function findPublishedClinic(clinicId: string): Promise<Clinic | undefined> {
+  const [row] = await database
+    .select()
+    .from(clinics)
+    .where(and(eq(clinics.id, clinicId), eq(clinics.isPublished, true)));
+  return row && toClinic(row);
+}
+
+/** Also finds unpublished clinics: for the staff, and for visits that are already booked. */
+export async function getClinicsByIds(clinicIds: string[]): Promise<Clinic[]> {
+  if (clinicIds.length === 0) return [];
+  const rows = await database.select().from(clinics).where(inArray(clinics.id, clinicIds));
+  return rows.map(toClinic);
 }

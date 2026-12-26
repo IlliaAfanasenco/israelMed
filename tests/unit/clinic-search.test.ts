@@ -1,12 +1,15 @@
+import { migrate } from 'drizzle-orm/libsql/migrator';
 import { describe, expect, it } from 'vitest';
 import { cities } from '@/core/clinics/cities';
-import { getAllClinics } from '@/core/clinics/clinic-repository';
+import { getPublishedClinics } from '@/core/clinics/clinic-repository';
 import { cityIds, type TreatmentId } from '@/core/clinics/clinic.types';
 import { getDistanceInKm } from '@/core/clinics/distance';
+import { database } from '@/core/database/client';
 import { defaultFilters, parseFilters, serializeFilters } from '@/products/clinic-search/filters/clinic-filters';
 import { searchClinics } from '@/products/clinic-search/filters/search-clinics';
 
-const clinics = await getAllClinics();
+await migrate(database, { migrationsFolder: './drizzle' });
+const clinics = await getPublishedClinics();
 const context = {
   moment: new Date('2026-12-17T10:00:00Z'),
   startPoint: cities.telAviv.center,

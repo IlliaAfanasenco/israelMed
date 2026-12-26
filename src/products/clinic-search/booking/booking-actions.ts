@@ -10,7 +10,7 @@ import {
   getOccupiedSlots,
 } from '@/core/appointments/appointment-repository';
 import { getBookableDays, isSlotAvailable, type BookableDay } from '@/core/appointments/appointment-slots';
-import { findClinicById } from '@/core/clinics/clinic-repository';
+import { findPublishedClinic } from '@/core/clinics/clinic-repository';
 import { treatmentIds, type Clinic } from '@/core/clinics/clinic.types';
 import { normalizePhoneNumber } from '@/core/phone/phone-number';
 import { getIsraelClock } from '@/core/time/israel-time';
@@ -39,7 +39,7 @@ async function loadBookableDays(clinic: Clinic): Promise<BookableDay[]> {
 }
 
 export async function getClinicSchedule(clinicId: string): Promise<BookableDay[]> {
-  const clinic = await findClinicById(clinicId);
+  const clinic = await findPublishedClinic(clinicId);
   return clinic ? loadBookableDays(clinic) : [];
 }
 
@@ -51,7 +51,7 @@ export async function requestAppointment(input: BookingInput): Promise<BookingRe
   const patientPhone = normalizePhoneNumber(booking.patientPhone);
   if (!patientPhone) return { isSuccess: false, error: 'invalidPhone' };
 
-  const clinic = await findClinicById(booking.clinicId);
+  const clinic = await findPublishedClinic(booking.clinicId);
   if (!clinic?.treatments.includes(booking.treatmentId)) return { isSuccess: false, error: 'invalidData' };
 
   const bookableDays = await loadBookableDays(clinic);

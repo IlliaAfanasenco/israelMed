@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { findClinicById } from '@/core/clinics/clinic-repository';
+import { findPublishedClinic } from '@/core/clinics/clinic-repository';
 import { Link } from '@/i18n/navigation';
 import { ClinicPageContent } from '@/products/clinic-search/clinic/ClinicPageContent';
 import { PageContainer } from '@/products/clinic-search/layout/PageContainer';
@@ -9,12 +9,12 @@ import { PageContainer } from '@/products/clinic-search/layout/PageContainer';
 type ClinicPageProps = PageProps<'/[locale]/clinics/[clinicId]'>;
 
 export async function generateMetadata({ params }: ClinicPageProps): Promise<Metadata> {
-  const clinic = await findClinicById((await params).clinicId);
+  const clinic = await findPublishedClinic((await params).clinicId);
   return { title: clinic?.name };
 }
 
 export default async function ClinicPage({ params }: ClinicPageProps) {
-  const clinic = await findClinicById((await params).clinicId);
+  const clinic = await findPublishedClinic((await params).clinicId);
   if (!clinic) notFound();
   const translate = await getTranslations('clinic');
 

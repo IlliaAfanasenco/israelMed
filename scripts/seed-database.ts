@@ -1,7 +1,7 @@
 import './load-environment';
 import { getBookableDays } from '@/core/appointments/appointment-slots';
 import { createAppointment } from '@/core/appointments/appointment-repository';
-import { findClinicById } from '@/core/clinics/clinic-repository';
+import { findPublishedClinic } from '@/core/clinics/clinic-repository';
 import { database } from '@/core/database/client';
 import { appointments, autoReplyRules, conversations } from '@/core/database/schema';
 import { defaultAutoReplyRules } from '@/products/whatsapp-desk/auto-replies/default-auto-reply-rules';
@@ -38,7 +38,7 @@ async function seedDemoConversations() {
 
 async function seedDemoAppointment() {
   if (isWhatsAppConnected() || (await database.$count(appointments)) > 0) return;
-  const clinic = await findClinicById('palm-dental-center');
+  const clinic = await findPublishedClinic('palm-dental-center');
   const firstDay = clinic && getBookableDays(clinic.weeklyHours, [], new Date())[0];
   if (!firstDay) return;
 

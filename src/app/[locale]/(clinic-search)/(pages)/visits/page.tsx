@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getPatientAppointments } from '@/core/appointments/appointment-repository';
-import { getAllClinics } from '@/core/clinics/clinic-repository';
+import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import { getIsraelClock } from '@/core/time/israel-time';
 import { Link } from '@/i18n/navigation';
 import { PageContainer } from '@/products/clinic-search/layout/PageContainer';
@@ -19,7 +19,8 @@ export default async function VisitsPage() {
   const translate = await getTranslations();
   const patientSessionId = await getPatientSessionId();
   const appointments = patientSessionId ? await getPatientAppointments(patientSessionId) : [];
-  const clinicsById = new Map((await getAllClinics()).map((clinic) => [clinic.id, clinic]));
+  const visitedClinics = await getClinicsByIds(appointments.map(({ clinicId }) => clinicId));
+  const clinicsById = new Map(visitedClinics.map((clinic) => [clinic.id, clinic]));
   const today = getIsraelClock(new Date()).date;
 
   return (

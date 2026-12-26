@@ -2,7 +2,7 @@ import 'server-only';
 import { createFormatter, createTranslator } from 'next-intl';
 import { environment } from '@/config/environment';
 import type { Appointment } from '@/core/appointments/appointment.types';
-import { findClinicById } from '@/core/clinics/clinic-repository';
+import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import { calendarDateToUtc } from '@/core/time/israel-time';
 import type { Locale } from '@/i18n/routing';
 import { findOrCreateConversation, saveOutgoingMessage } from '../conversations/conversation-repository';
@@ -23,7 +23,7 @@ const templateNames: Record<NotificationKind, string> = {
 export async function notifyPatient(appointment: Appointment, kind: NotificationKind): Promise<SendResult | null> {
   if (!appointment.hasWhatsappConsent) return null;
 
-  const clinic = await findClinicById(appointment.clinicId);
+  const [clinic] = await getClinicsByIds([appointment.clinicId]);
   if (!clinic) throw new Error(`Clinic ${appointment.clinicId} does not exist`);
 
   const locale = appointment.patientLocale;

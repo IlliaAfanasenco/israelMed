@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { getAppointmentsByStatus } from '@/core/appointments/appointment-repository';
 import { appointmentStatuses } from '@/core/appointments/appointment.types';
-import { getAllClinics } from '@/core/clinics/clinic-repository';
+import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import { AppointmentRequestCard } from '@/products/whatsapp-desk/appointments/components/AppointmentRequestCard';
 import { requireAdministrator } from '@/products/whatsapp-desk/authentication/administrator-session';
 import { DeskPage } from '@/products/whatsapp-desk/layout/DeskPage';
@@ -13,7 +13,8 @@ export default async function AppointmentsPage({ searchParams }: PageProps<'/[lo
   const requestedStatus = (await searchParams).status;
   const statusFilter = appointmentStatuses.find((status) => status === requestedStatus);
   const appointments = await getAppointmentsByStatus(statusFilter);
-  const clinicNames = new Map((await getAllClinics()).map((clinic) => [clinic.id, clinic.name]));
+  const clinics = await getClinicsByIds(appointments.map(({ clinicId }) => clinicId));
+  const clinicNames = new Map(clinics.map((clinic) => [clinic.id, clinic.name]));
 
   return (
     <DeskPage title={translate('admin.navigation.appointments')} description={translate('admin.appointments.description')}>

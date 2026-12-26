@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { getAllClinics } from '@/core/clinics/clinic-repository';
+import { getPublishedClinics } from '@/core/clinics/clinic-repository';
 import { ComparisonTable } from '@/products/clinic-search/comparison/ComparisonTable';
 import { PageContainer } from '@/products/clinic-search/layout/PageContainer';
 
@@ -14,7 +14,7 @@ export default async function ComparePage() {
 
   return (
     <PageContainer title={translate('title')} description={translate('description')}>
-      <ComparisonTable clinics={await getAllClinics()} loadedAt={new Date()} />
+      <ComparisonTable clinics={await getPublishedClinics()} loadedAt={new Date()} />
     </PageContainer>
   );
 }
