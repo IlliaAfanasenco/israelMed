@@ -17,6 +17,7 @@
     "test:browser": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test",
     "admin:create": "tsx --conditions=react-server scripts/create-administrator.ts",
+    "admin:unlock": "tsx --conditions=react-server scripts/unlock-sign-in.ts",
     "database:generate": "drizzle-kit generate",
     "database:migrate": "tsx --conditions=react-server scripts/migrate-database.ts",
     "database:seed": "tsx --conditions=react-server scripts/seed-database.ts"

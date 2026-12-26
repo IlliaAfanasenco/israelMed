@@ -2,6 +2,7 @@
 
 import { getLocale } from 'next-intl/server';
 import { headers } from 'next/headers';
+import { environment } from '@/config/environment';
 import { redirect } from '@/i18n/navigation';
 import { forgetChosenClinic } from './clinic-access';
 import { isPasswordCorrect, MAXIMUM_PASSWORD_LENGTH, pretendToCheckPassword } from './password-hash';
@@ -43,8 +44,12 @@ export async function signOut(): Promise<void> {
   redirect({ href: '/admin/sign-in', locale: await getLocale() });
 }
 
-/** The last address in the list is added by our own proxy, the earlier ones can be invented by the visitor. */
-async function getIpAddress(): Promise<string> {
+/**
+ * The last address in the list is added by our own proxy, the earlier ones can be invented by the visitor.
+ * Without a trusted proxy the whole header can be invented, so it is not used.
+ */
+async function getIpAddress(): Promise<string | null> {
+  if (!environment.TRUST_PROXY) return null;
   const forwardedFor = (await headers()).get('x-forwarded-for') ?? '';
-  return forwardedFor.split(',').at(-1)?.trim() || 'unknown';
+  return forwardedFor.split(',').at(-1)?.trim() || null;
 }

@@ -10,6 +10,8 @@ const environmentSchema = z.object({
   SITE_URL: z.url().default('http://localhost:3000'),
   DATABASE_URL: z.string().min(1).default('file:./data/israelmeds.db'),
   DATABASE_AUTH_TOKEN: optionalText,
+  /** "true" only behind a proxy that adds the visitor's address to X-Forwarded-For itself. */
+  TRUST_PROXY: z.stringbool().default(false),
   WHATSAPP_ACCESS_TOKEN: optionalText,
   WHATSAPP_PHONE_NUMBER_ID: optionalText,
   WHATSAPP_APP_SECRET: optionalText,

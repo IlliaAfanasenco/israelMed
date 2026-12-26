@@ -1,11 +1,13 @@
 import { eq } from 'drizzle-orm';
 import { migrate } from 'drizzle-orm/libsql/migrator';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { fakeRequest, RedirectError } from './fake-request';
+import { environment } from '@/config/environment';
 import { database } from '@/core/database/client';
 import { signInAttempts, staffAccounts, staffSessions } from '@/core/database/schema';
 import { signIn, signOut } from '@/products/whatsapp-desk/authentication/authentication-actions';
 import { hashPassword, isPasswordCorrect } from '@/products/whatsapp-desk/authentication/password-hash';
+import { forgetSignInAttempts } from '@/products/whatsapp-desk/authentication/sign-in-attempts';
 import {
   changeAccountAccess,
   createPlatformAdministrator,
@@ -54,6 +56,9 @@ describe('passwords', () => {
 });
 
 describe('sign-in', () => {
+  beforeEach(() => void (environment.TRUST_PROXY = true));
+  afterEach(() => void (environment.TRUST_PROXY = false));
+
   it('opens a session, whose key is not in the database, and closes it', async () => {
     await expect(submit('ADMIN@example.com', password)).rejects.toThrow(new RedirectError('/admin'));
     expect(await requireStaff()).toMatchObject({ email, role: 'platformAdministrator', clinicId: null });
@@ -91,6 +96,37 @@ describe('sign-in', () => {
     await Promise.all(Array.from({ length: 30 }, (_, index) => submit(`guess${index}@example.com`, 'wrong')));
     expect((await submit(email, password))?.error).toBe('tooManyAttempts');
     fakeRequest.ipAddress = '203.0.113.3';
+    await expect(submit(email, password)).rejects.toThrow(RedirectError);
+  }, 20_000);
+});
+
+describe('a block for one email', () => {
+  const blockEmail = async () => {
+    await Promise.all(Array.from({ length: 10 }, () => submit(email, 'wrong')));
+    expect((await submit(email, password))?.error).toBe('tooManyAttempts');
+  };
+
+  it('does not close the sessions that are already open', async () => {
+    await expect(submit(email, password)).rejects.toThrow(RedirectError);
+    await blockEmail();
+    expect(await requireStaff()).toMatchObject({ email });
+  }, 20_000);
+
+  it('is removed by the unlock command, for one email or for everybody', async () => {
+    await blockEmail();
+    await forgetSignInAttempts('other@example.com');
+    expect((await submit(email, password))?.error).toBe('tooManyAttempts');
+    await forgetSignInAttempts(email);
+    await expect(submit(email, password)).rejects.toThrow(RedirectError);
+
+    await blockEmail();
+    await forgetSignInAttempts();
+    await expect(submit(email, password)).rejects.toThrow(RedirectError);
+  }, 20_000);
+
+  it('ignores the address in the headers without a trusted proxy', async () => {
+    await Promise.all(Array.from({ length: 31 }, (_, index) => submit(`guess${index}@example.com`, 'wrong')));
+    expect(await database.$count(signInAttempts)).toBe(31);
     await expect(submit(email, password)).rejects.toThrow(RedirectError);
   }, 20_000);
 });

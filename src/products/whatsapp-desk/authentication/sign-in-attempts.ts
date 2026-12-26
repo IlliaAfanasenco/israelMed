@@ -20,14 +20,15 @@ export interface SignInAttempt {
 
 /**
  * Counts an attempt before the password is checked, so many requests sent at once cannot pass the limit.
- * Failures are counted separately for the email and for the IP address.
+ * Failures are counted separately for the email and for the IP address. The address is null when it is not reliable.
+ * Only new sign-ins are refused: sessions that are already open keep working.
  */
-export async function registerSignInAttempt(email: string, ipAddress: string): Promise<SignInAttempt> {
+export async function registerSignInAttempt(email: string, ipAddress: string | null): Promise<SignInAttempt> {
   const now = new Date();
   const blockStart = new Date(now.getTime() - BLOCK_LENGTH_IN_MS);
   const limits = [
     { subjectHash: hashSubject('email', email), maximum: MAXIMUM_ATTEMPTS_PER_EMAIL },
-    { subjectHash: hashSubject('ip', ipAddress), maximum: MAXIMUM_ATTEMPTS_PER_IP },
+    ...(ipAddress ? [{ subjectHash: hashSubject('ip', ipAddress), maximum: MAXIMUM_ATTEMPTS_PER_IP }] : []),
   ];
   const attempts = limits.map(({ subjectHash }) => ({ id: crypto.randomUUID(), subjectHash, createdAt: now }));
   const forget = async () => {
@@ -50,4 +51,13 @@ export async function registerSignInAttempt(email: string, ipAddress: string): P
   // Otherwise every new try would make the block longer
   if (!isAllowed) await forget();
   return { isAllowed, forget };
+}
+
+/** Opens the sign-in again for one email, or for everybody. Called only from the `admin:unlock` command. */
+export async function forgetSignInAttempts(email?: string): Promise<number> {
+  const deletedAttempts = await database
+    .delete(signInAttempts)
+    .where(email ? eq(signInAttempts.subjectHash, hashSubject('email', email)) : undefined)
+    .returning({ id: signInAttempts.id });
+  return deletedAttempts.length;
 }
