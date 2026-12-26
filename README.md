@@ -103,3 +103,4 @@ WhatsApp разрешает свободные ответы только в те
 | `npm run check` | типы, ESLint и unit-тесты |
 | `npm run test:browser` | сценарии в браузере (один раз: `npx playwright install chromium`) |
 | `npm run build` и `npm start` | сборка и запуск для продакшена |
+# israelMed
