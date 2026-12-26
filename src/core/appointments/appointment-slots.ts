@@ -1,4 +1,4 @@
-import type { WeeklyHours } from '@/core/clinics/clinic.types';
+import type { DayHours, WeeklyHours } from '@/core/clinics/clinic.types';
 import {
   addDays,
   clockTimeToMinutes,
@@ -56,6 +56,15 @@ export function getBookableDays(
   }
 
   return bookableDays;
+}
+
+/** True when a whole visit fits between the opening and the closing. */
+export function isWithinHours(hours: DayHours, visitTime: ClockTime): boolean {
+  const visitStart = clockTimeToMinutes(visitTime);
+  return (
+    visitStart >= clockTimeToMinutes(hours.opensAt) &&
+    visitStart + SLOT_LENGTH_IN_MINUTES <= clockTimeToMinutes(hours.closesAt)
+  );
 }
 
 export function isSlotAvailable(days: BookableDay[], date: CalendarDate, time: ClockTime): boolean {

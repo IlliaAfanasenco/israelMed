@@ -52,4 +52,6 @@ export interface Clinic {
   healthFunds: HealthFundId[];
   languages: SpokenLanguageId[];
   weeklyHours: WeeklyHours;
+  /** An unpublished clinic is hidden from patients. */
+  isPublished: boolean;
 }

@@ -286,6 +286,7 @@
       "overview": "Overview",
       "conversations": "Conversations",
       "appointments": "Appointments",
+      "clinicSettings": "Clinic settings",
       "clinics": "Clinics",
       "sharedAutoReplies": "Shared auto-replies",
       "autoReplies": "Auto-replies",
@@ -296,6 +297,36 @@
       "description": "Choose the clinic whose requests and conversations you want to open. Every look at the conversations is written to the journal.",
       "chosen": "Open now",
       "unpublished": "Unpublished"
+    },
+    "clinicSettings": {
+      "description": "What patients see in the search and when they can book.",
+      "photo": "Clinic photo",
+      "photoHint": "JPEG, PNG or WebP, up to {size} MB. The place and date of the shot are deleted from the file.",
+      "choosePhoto": "Choose a photo",
+      "uploading": "Uploading…",
+      "photoResults": {
+        "saved": "The photo is updated.",
+        "tooLarge": "The file is larger than {size} MB.",
+        "wrongType": "This is not a JPEG, PNG or WebP picture."
+      },
+      "opensAt": "{weekday}, opens at",
+      "closesAt": "{weekday}, closes at",
+      "save": "Save",
+      "saved": "Saved",
+      "invalid": "Leave at least one working day and one option in each list. Closing must be later than opening.",
+      "conflicts": "{count, plural, one {# future visit does not fit the settings} other {# future visits do not fit the settings}}",
+      "conflictsHint": "The visits are kept. See the patients at that time, or decline the visit and agree on another one.",
+      "conflictReasons": {
+        "outsideHours": "outside the opening hours",
+        "treatmentRemoved": "the treatment is removed"
+      },
+      "openAppointments": "Open the appointments",
+      "whatsapp": {
+        "connected": "Connected",
+        "simulated": "Simulation, messages are not sent"
+      },
+      "published": "Published",
+      "publishedHint": "An unpublished clinic disappears from the search. Its visits and conversations stay."
     },
     "overview": {
       "newAppointments": "New appointment requests",

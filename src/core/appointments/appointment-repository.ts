@@ -66,6 +66,21 @@ export async function getAppointmentsByStatus(clinicId: string, status?: Appoint
     .limit(200);
 }
 
+/** Requests and confirmed visits of a clinic, starting with the given day. */
+export async function getFutureVisits(clinicId: string, fromDate: CalendarDate): Promise<Appointment[]> {
+  return database
+    .select()
+    .from(appointments)
+    .where(
+      and(
+        eq(appointments.clinicId, clinicId),
+        gte(appointments.visitDate, fromDate),
+        inArray(appointments.status, activeStatuses),
+      ),
+    )
+    .orderBy(asc(appointments.visitDate), asc(appointments.visitTime));
+}
+
 export async function countAppointmentsByStatus(clinicId: string, status: AppointmentStatus): Promise<number> {
   return database.$count(appointments, and(eq(appointments.clinicId, clinicId), eq(appointments.status, status)));
 }

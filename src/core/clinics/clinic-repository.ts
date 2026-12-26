@@ -18,6 +18,7 @@ function toClinic(row: typeof clinics.$inferSelect): Clinic {
     healthFunds: row.healthFunds,
     languages: row.languages,
     weeklyHours: row.weeklyHours,
+    isPublished: row.isPublished,
   };
 }
 
@@ -54,4 +55,13 @@ export async function getClinicsByIds(clinicIds: string[]): Promise<Clinic[]> {
   if (clinicIds.length === 0) return [];
   const rows = await database.select().from(clinics).where(inArray(clinics.id, clinicIds));
   return rows.map(toClinic);
+}
+
+export type EditableClinicFields = Pick<
+  Clinic,
+  'weeklyHours' | 'treatments' | 'healthFunds' | 'languages' | 'photoUrl' | 'isPublished'
+>;
+
+export async function updateClinic(clinicId: string, changes: Partial<EditableClinicFields>): Promise<void> {
+  await database.update(clinics).set(changes).where(eq(clinics.id, clinicId));
 }

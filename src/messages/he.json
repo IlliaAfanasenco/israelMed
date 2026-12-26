@@ -286,6 +286,7 @@
       "overview": "סקירה",
       "conversations": "שיחות",
       "appointments": "בקשות לתור",
+      "clinicSettings": "הגדרות המרפאה",
       "clinics": "מרפאות",
       "sharedAutoReplies": "מענה אוטומטי משותף",
       "autoReplies": "מענה אוטומטי",
@@ -296,6 +297,36 @@
       "description": "בחרו את המרפאה שאת הבקשות והשיחות שלה תרצו לפתוח. כל צפייה בשיחות נרשמת ביומן.",
       "chosen": "פתוחה כעת",
       "unpublished": "לא מפורסמת"
+    },
+    "clinicSettings": {
+      "description": "מה המטופלים רואים בחיפוש ומתי אפשר לקבוע תור.",
+      "photo": "תמונת המרפאה",
+      "photoHint": "JPEG, PNG או WebP, עד {size} מ״ב. המיקום ותאריך הצילום נמחקים מהקובץ.",
+      "choosePhoto": "בחירת תמונה",
+      "uploading": "מעלים…",
+      "photoResults": {
+        "saved": "התמונה עודכנה.",
+        "tooLarge": "הקובץ גדול מ-{size} מ״ב.",
+        "wrongType": "זו לא תמונת JPEG, PNG או WebP."
+      },
+      "opensAt": "{weekday}, פתיחה",
+      "closesAt": "{weekday}, סגירה",
+      "save": "שמירה",
+      "saved": "נשמר",
+      "invalid": "צריך לפחות יום עבודה אחד ואפשרות אחת בכל רשימה. שעת הסגירה חייבת להיות אחרי הפתיחה.",
+      "conflicts": "{count, plural, one {ביקור עתידי אחד לא מתאים להגדרות} two {שני ביקורים עתידיים לא מתאימים להגדרות} other {# ביקורים עתידיים לא מתאימים להגדרות}}",
+      "conflictsHint": "הביקורים נשמרו. קבלו את המטופלים בזמן שנקבע, או דחו את הביקור ותאמו מועד אחר.",
+      "conflictReasons": {
+        "outsideHours": "מחוץ לשעות הפעילות",
+        "treatmentRemoved": "הטיפול הוסר"
+      },
+      "openAppointments": "לבקשות התור",
+      "whatsapp": {
+        "connected": "מחובר",
+        "simulated": "הדמיה, הודעות לא נשלחות"
+      },
+      "published": "מפורסמת",
+      "publishedHint": "מרפאה שהפרסום שלה הופסק נעלמת מהחיפוש. הביקורים והשיחות שלה נשארים."
     },
     "overview": {
       "newAppointments": "בקשות חדשות לתור",

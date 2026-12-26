@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { Bot, BotMessageSquare, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
+import { Bot, BotMessageSquare, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap, Settings2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { brand } from '@/config/brand';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -14,6 +14,7 @@ const navigationItems = [
   { href: '/admin', labelKey: 'overview', Icon: LayoutDashboard, scope: 'clinic' },
   { href: '/admin/conversations', labelKey: 'conversations', Icon: MessagesSquare, scope: 'clinic' },
   { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays, scope: 'clinic' },
+  { href: '/admin/clinic', labelKey: 'clinicSettings', Icon: Settings2, scope: 'clinicManager' },
   { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot, scope: 'clinicManager' },
   { href: '/admin/clinics', labelKey: 'clinics', Icon: Building2, scope: 'platform' },
   { href: '/admin/shared-auto-replies', labelKey: 'sharedAutoReplies', Icon: BotMessageSquare, scope: 'platform' },
@@ -67,7 +68,7 @@ export function DeskSidebar({
       <nav aria-label={translate('label')} className="flex-1 max-lg:overflow-x-auto">
         <ul className="flex gap-0.5 px-2 max-lg:pb-2 lg:flex-col">
           {visibleItems.map(({ href, labelKey, Icon }) => {
-            const isCurrent = href === '/admin' ? pathname === href : pathname.startsWith(href);
+            const isCurrent = href === '/admin' ? pathname === href : `${pathname}/`.startsWith(`${href}/`);
             const counter = counters[labelKey] ?? 0;
             return (
               <li key={href}>
