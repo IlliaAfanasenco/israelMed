@@ -18,7 +18,7 @@ export default async function DeskLayout({ children }: { children: ReactNode }) 
     <div className="flex h-dvh flex-col lg:flex-row">
       <DeskSidebar
         clinicName={clinic?.name}
-        isPlatformAdministrator={staff.role === 'platformAdministrator'}
+        role={staff.role}
         waitingConversationCount={waitingConversationCount}
         newAppointmentCount={newAppointmentCount}
       />

@@ -22,7 +22,7 @@ import { requireClinicAccess, requirePlatformAdministrator } from '@/products/wh
 import { createSession } from '@/products/whatsapp-desk/authentication/session-repository';
 import { changeAccountAccess } from '@/products/whatsapp-desk/authentication/staff-repository';
 import type { StaffRole } from '@/products/whatsapp-desk/authentication/staff.types';
-import { removeAutoReplyRule, saveAutoReplyRule } from '@/products/whatsapp-desk/auto-replies/auto-reply-actions';
+import { removeSharedAutoReply, saveSharedAutoReply } from '@/products/whatsapp-desk/auto-replies/auto-reply-actions';
 import { defaultAutoReplyRules } from '@/products/whatsapp-desk/auto-replies/default-auto-reply-rules';
 import { chooseClinic } from '@/products/whatsapp-desk/clinics/clinic-actions';
 import {
@@ -201,9 +201,9 @@ describe.each<StaffRole>(['operator', 'clinicAdministrator'])('%s of clinic A', 
       callsOperator: false,
       isEnabled: true,
     };
-    await expect(saveAutoReplyRule('price', fields)).rejects.toThrow(/404/);
-    await expect(saveAutoReplyRule(null, fields)).rejects.toThrow(/404/);
-    await expect(removeAutoReplyRule('price')).rejects.toThrow(/404/);
+    await expect(saveSharedAutoReply('price', fields)).rejects.toThrow(/404/);
+    await expect(saveSharedAutoReply(null, fields)).rejects.toThrow(/404/);
+    await expect(removeSharedAutoReply('price')).rejects.toThrow(/404/);
     await expect(requirePlatformAdministrator()).rejects.toThrow(/404/);
     expect(await database.select().from(autoReplyRules)).toEqual(before);
   });
@@ -262,7 +262,7 @@ describe('somebody without a session', () => {
       () => markConversationAsRead(foreign.conversationId),
       () => sendTestMessage({ phone: '050-000-0001', name: '', text: 'Hello' }),
       () => chooseClinic(new FormData()),
-      () => removeAutoReplyRule('price'),
+      () => removeSharedAutoReply('price'),
     ];
     for (const call of calls) await expect(call()).rejects.toThrow(new RedirectError('/admin/sign-in'));
     expect(await readClinicData(clinicB)).toEqual(before);

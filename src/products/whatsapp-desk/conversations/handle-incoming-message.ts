@@ -1,5 +1,6 @@
 import 'server-only';
-import { getAutoReplyRules } from '../auto-replies/auto-reply-repository';
+import { getClinicsByIds } from '@/core/clinics/clinic-repository';
+import { getClinicAutoReplyRules } from '../auto-replies/auto-reply-repository';
 import { chooseAutoReplies } from '../auto-replies/choose-auto-replies';
 import { fillReplyPlaceholders } from '../auto-replies/fill-reply-placeholders';
 import { getWhatsAppMessenger } from '../messaging/get-whatsapp-messenger';
@@ -58,8 +59,12 @@ export async function handleIncomingMessage(
   // An operator is already responsible for this conversation
   if (status !== 'automatic') return;
 
+  const [clinic] = await getClinicsByIds([clinicId]);
+  if (!clinic) throw new Error(`Clinic ${clinicId} does not exist`);
+
   const { replies, callsOperator } = chooseAutoReplies({
-    rules: await getAutoReplyRules(),
+    rules: await getClinicAutoReplyRules(clinicId),
+    weeklyHours: clinic.weeklyHours,
     messageText: message.text,
     language,
     isFirstMessage: isNew || wasClosed,
@@ -74,7 +79,7 @@ export async function handleIncomingMessage(
   };
   const messenger = await getWhatsAppMessenger(clinicId);
   for (const reply of replies) {
-    const text = fillReplyPlaceholders(reply, language);
+    const text = fillReplyPlaceholders(reply, language, clinic.weeklyHours);
     const sendResult = await messenger.sendText(recipient, text);
     await saveOutgoingMessage({
       conversation,

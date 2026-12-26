@@ -1,34 +1,36 @@
 'use client';
 
 import clsx from 'clsx';
-import { Bot, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
+import { Bot, BotMessageSquare, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { brand } from '@/config/brand';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
 import { ToothPinLogo } from '@/ui/ToothPinLogo';
 import { signOut } from '../authentication/authentication-actions';
+import type { StaffRole } from '../authentication/staff.types';
 
 const navigationItems = [
   { href: '/admin', labelKey: 'overview', Icon: LayoutDashboard, scope: 'clinic' },
   { href: '/admin/conversations', labelKey: 'conversations', Icon: MessagesSquare, scope: 'clinic' },
   { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays, scope: 'clinic' },
+  { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot, scope: 'clinicManager' },
   { href: '/admin/clinics', labelKey: 'clinics', Icon: Building2, scope: 'platform' },
-  { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot, scope: 'platform' },
+  { href: '/admin/shared-auto-replies', labelKey: 'sharedAutoReplies', Icon: BotMessageSquare, scope: 'platform' },
   { href: '/admin/connection', labelKey: 'connection', Icon: PlugZap, scope: 'platform' },
 ] as const;
 
 interface DeskSidebarProps {
   /** Missing until a platform administrator chooses a clinic. */
   clinicName: string | undefined;
-  isPlatformAdministrator: boolean;
+  role: StaffRole;
   waitingConversationCount: number;
   newAppointmentCount: number;
 }
 
 export function DeskSidebar({
   clinicName,
-  isPlatformAdministrator,
+  role,
   waitingConversationCount,
   newAppointmentCount,
 }: DeskSidebarProps) {
@@ -40,9 +42,12 @@ export function DeskSidebar({
   };
 
   // Only hides the links: the pages check the rights themselves
-  const visibleItems = navigationItems.filter(({ scope }) =>
-    scope === 'clinic' ? clinicName !== undefined : isPlatformAdministrator,
-  );
+  const visibleScopes = {
+    clinic: clinicName !== undefined,
+    clinicManager: clinicName !== undefined && role !== 'operator',
+    platform: role === 'platformAdministrator',
+  };
+  const visibleItems = navigationItems.filter(({ scope }) => visibleScopes[scope]);
 
   return (
     <aside className="flex shrink-0 flex-col border-line bg-surface max-lg:border-b lg:w-58 lg:border-e">

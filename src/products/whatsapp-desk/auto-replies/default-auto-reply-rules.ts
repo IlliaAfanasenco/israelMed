@@ -128,9 +128,9 @@ export const defaultAutoReplyRules: AutoReplyRuleContent[] = [
     trigger: 'outsideWorkingHours',
     keywords: [],
     replyTexts: {
-      en: 'Operators answer Sunday to Thursday 08:00–20:00 and Friday 08:00–13:00, Israel time.',
-      ru: 'Операторы отвечают с воскресенья по четверг с 08:00 до 20:00 и в пятницу с 08:00 до 13:00 по времени Израиля.',
-      he: 'הנציגים עונים בימים ראשון עד חמישי 08:00–20:00 וביום שישי 08:00–13:00, שעון ישראל.',
+      en: 'The clinic answers at these hours: {workingHours} (Israel time).',
+      ru: 'Клиника отвечает в часы работы: {workingHours} (время Израиля).',
+      he: 'המרפאה עונה בשעות הפעילות: {workingHours} (שעון ישראל).',
     },
     callsOperator: false,
     isEnabled: true,

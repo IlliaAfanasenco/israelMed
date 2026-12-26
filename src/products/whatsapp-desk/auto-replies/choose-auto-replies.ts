@@ -1,7 +1,7 @@
+import type { WeeklyHours } from '@/core/clinics/clinic.types';
 import { getOpeningStatus } from '@/core/clinics/opening-hours';
 import type { Locale } from '@/i18n/routing';
 import type { AutoReplyRuleContent } from '../conversations/conversation.types';
-import { deskWorkingHours } from './desk-working-hours';
 import { containsKeyword } from './contains-keyword';
 
 interface AutoReplyInput {
@@ -10,6 +10,8 @@ interface AutoReplyInput {
   language: Locale;
   isFirstMessage: boolean;
   moment: Date;
+  /** The opening hours of the clinic: outside them nobody answers in person. */
+  weeklyHours: WeeklyHours;
 }
 
 interface AutoReplyDecision {
@@ -39,8 +41,8 @@ export function chooseAutoReplies(input: AutoReplyInput): AutoReplyDecision {
   if (!matchedRule) return { replies: [], callsOperator: true };
 
   const replies = [matchedRule.replyTexts[input.language]];
-  const isDeskOpen = getOpeningStatus(deskWorkingHours, input.moment).isOpen;
-  if (matchedRule.callsOperator && !isDeskOpen) {
+  const isClinicOpen = getOpeningStatus(input.weeklyHours, input.moment).isOpen;
+  if (matchedRule.callsOperator && !isClinicOpen) {
     const outsideHoursRule = enabledRules.find((rule) => rule.trigger === 'outsideWorkingHours');
     if (outsideHoursRule) replies.push(outsideHoursRule.replyTexts[input.language]);
   }

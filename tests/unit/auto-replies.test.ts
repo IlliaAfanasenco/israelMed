@@ -1,16 +1,23 @@
 import { describe, expect, it } from 'vitest';
+import { formatWeeklyHours } from '@/core/clinics/format-weekly-hours';
+import { createWeeklyHours } from '@/core/clinics/opening-hours';
 import type { Locale } from '@/i18n/routing';
 import { chooseAutoReplies } from '@/products/whatsapp-desk/auto-replies/choose-auto-replies';
 import { defaultAutoReplyRules } from '@/products/whatsapp-desk/auto-replies/default-auto-reply-rules';
 import { detectLanguage } from '@/products/whatsapp-desk/conversations/detect-language';
 import { isReplyWindowOpen } from '@/products/whatsapp-desk/conversations/reply-window';
 
+const weeklyHours = createWeeklyHours({
+  sundayToThursday: { opensAt: '08:00', closesAt: '20:00' },
+  friday: { opensAt: '08:00', closesAt: '13:00' },
+});
 const workingTime = new Date('2026-12-17T10:00:00Z');
 const saturday = new Date('2026-12-19T10:00:00Z');
 
 function answer(messageText: string, options: { isFirstMessage?: boolean; moment?: Date } = {}) {
   const language = detectLanguage(messageText) ?? 'he';
   const { replies, callsOperator } = chooseAutoReplies({
+    weeklyHours,
     rules: defaultAutoReplyRules,
     messageText,
     language,
@@ -48,6 +55,7 @@ describe('chooseAutoReplies', () => {
 
   it('calls an operator when every rule is switched off', () => {
     const decision = chooseAutoReplies({
+      weeklyHours,
       rules: defaultAutoReplyRules.map((rule) => ({ ...rule, isEnabled: false })),
       messageText: 'Hello',
       language: 'en',
@@ -64,5 +72,23 @@ describe('isReplyWindowOpen', () => {
     expect(isReplyWindowOpen(workingTime, dayLater(23))).toBe(true);
     expect(isReplyWindowOpen(workingTime, dayLater(24))).toBe(false);
     expect(isReplyWindowOpen(null, workingTime)).toBe(false);
+  });
+});
+
+describe('formatWeeklyHours', () => {
+  it.each<[Locale, string]>([
+    ['en', 'Sunday–Thursday 08:00–20:00, Friday 08:00–13:00'],
+    ['ru', 'воскресенье–четверг 08:00–20:00, пятница 08:00–13:00'],
+    ['he', 'יום ראשון–יום חמישי 08:00–20:00, יום שישי 08:00–13:00'],
+  ])('joins equal days in %s', (locale, text) => {
+    expect(formatWeeklyHours(weeklyHours, locale)).toBe(text);
+  });
+
+  it('does not join days around a day off', () => {
+    const hours = { opensAt: '09:00', closesAt: '17:00' };
+    const closed = { monday: null, wednesday: null, thursday: null, friday: null, saturday: null };
+    expect(formatWeeklyHours({ sunday: hours, tuesday: hours, ...closed }, 'en')).toBe(
+      'Sunday 09:00–17:00, Tuesday 09:00–17:00',
+    );
   });
 });

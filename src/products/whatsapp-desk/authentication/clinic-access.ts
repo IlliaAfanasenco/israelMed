@@ -31,6 +31,18 @@ export async function requireClinicAccess(): Promise<{ staff: StaffMember; clini
   return redirect({ href: '/admin/clinics', locale: await getLocale() });
 }
 
+/**
+ * For the settings of a clinic: operators see "Page not found".
+ * Actions also pass the clinic their form was opened for. It must be the current one, so a forged id does nothing,
+ * and a platform administrator with two tabs cannot save the settings of one clinic into another.
+ */
+export async function requireClinicManager(formClinicId?: string): Promise<{ staff: StaffMember; clinic: Clinic }> {
+  const access = await requireClinicAccess();
+  if (access.staff.role === 'operator') notFound();
+  if (formClinicId !== undefined && formClinicId !== access.clinic.id) notFound();
+  return access;
+}
+
 /** For pages and actions that concern all clinics. Other people see "Page not found". */
 export async function requirePlatformAdministrator(): Promise<StaffMember> {
   const staff = await requireStaff();

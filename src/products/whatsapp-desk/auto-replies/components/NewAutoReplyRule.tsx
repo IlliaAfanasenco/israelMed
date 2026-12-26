@@ -4,9 +4,9 @@ import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/ui/Button';
-import { AutoReplyRuleForm } from './AutoReplyRuleForm';
+import { AutoReplyRuleForm, type RuleActions } from './AutoReplyRuleForm';
 
-export function NewAutoReplyRule() {
+export function NewAutoReplyRule({ actions }: { actions: RuleActions }) {
   const translate = useTranslations('admin.autoReplies');
   const [isOpen, setIsOpen] = useState(false);
 
@@ -27,7 +27,7 @@ export function NewAutoReplyRule() {
           {translate('cancel')}
         </Button>
       </div>
-      <AutoReplyRuleForm onSaved={() => setIsOpen(false)} />
+      <AutoReplyRuleForm actions={actions} onSaved={() => setIsOpen(false)} />
     </section>
   );
 }

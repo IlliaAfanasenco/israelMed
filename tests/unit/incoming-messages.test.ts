@@ -1,6 +1,7 @@
 import { migrate } from 'drizzle-orm/libsql/migrator';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+const { createWeeklyHours } = await import('@/core/clinics/opening-hours');
 const { database } = await import('@/core/database/client');
 const { autoReplyRules } = await import('@/core/database/schema');
 const { defaultAutoReplyRules } = await import('@/products/whatsapp-desk/auto-replies/default-auto-reply-rules');
@@ -95,10 +96,12 @@ describe('incoming WhatsApp messages', () => {
 });
 
 describe('links in replies', () => {
+  const weeklyHours = createWeeklyHours({ sundayToThursday: { opensAt: '08:00', closesAt: '20:00' } });
+
   it('lead to the page in the language of the patient', async () => {
     const { fillReplyPlaceholders } = await import('@/products/whatsapp-desk/auto-replies/fill-reply-placeholders');
-    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'en')).toBe('http://localhost:3000/ http://localhost:3000/visits');
-    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'he')).toBe('http://localhost:3000/he http://localhost:3000/he/visits');
+    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'en', weeklyHours)).toBe('http://localhost:3000/ http://localhost:3000/visits');
+    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'he', weeklyHours)).toBe('http://localhost:3000/he http://localhost:3000/he/visits');
   });
 });
 

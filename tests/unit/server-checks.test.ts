@@ -6,7 +6,7 @@ const findFiles = (folder: string, ending: string) =>
     .filter((file) => file.endsWith(ending))
     .map((file) => `${folder}/${file}`);
 
-const check = /await (requireClinicAccess|requirePlatformAdministrator)\(\)/;
+const check = /await (requireClinicAccess|requireClinicManager|requireStaffManager|requirePlatformAdministrator)\(/;
 
 /** Fails when somebody adds an admin page or action and forgets the check. */
 describe('rights are checked on the server', () => {

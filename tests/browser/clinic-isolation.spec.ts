@@ -37,7 +37,7 @@ test('an operator cannot open the conversations and requests of another clinic',
     expect(html).not.toContain('Maccabi?');
   }
 
-  for (const path of [foreignChatUrl, '/admin/clinics', '/admin/auto-replies', '/admin/connection']) {
+  for (const path of [foreignChatUrl, '/admin/clinics', '/admin/auto-replies', '/admin/shared-auto-replies', '/admin/connection']) {
     const response = await page.request.get(path);
     expect(response.status()).toBe(404);
     expect(await response.text()).not.toContain('Maccabi?');

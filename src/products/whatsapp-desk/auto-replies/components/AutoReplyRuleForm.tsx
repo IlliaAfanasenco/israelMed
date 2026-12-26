@@ -7,17 +7,26 @@ import { Button } from '@/ui/Button';
 import { TextField } from '@/ui/TextField';
 import { ToggleSwitch } from '@/ui/ToggleSwitch';
 import type { AutoReplyRule } from '../../conversations/conversation.types';
-import { removeAutoReplyRule, saveAutoReplyRule } from '../auto-reply-actions';
+import type { RuleFieldsInput } from '../auto-reply-actions';
+
+/** Server actions: either for the shared rules or for the rules of one clinic. */
+export interface RuleActions {
+  save: (ruleId: string | null, fields: RuleFieldsInput) => Promise<boolean>;
+  remove: (ruleId: string) => Promise<void>;
+  /** Only for a clinic: brings the shared rule back. */
+  restore?: (ruleId: string) => Promise<void>;
+}
 
 interface AutoReplyRuleFormProps {
   /** Without a rule the form creates a new one. */
   rule?: AutoReplyRule;
+  actions: RuleActions;
   onSaved?: () => void;
 }
 
 const emptyReplyTexts: Record<Locale, string> = { en: '', ru: '', he: '' };
 
-export function AutoReplyRuleForm({ rule, onSaved }: AutoReplyRuleFormProps) {
+export function AutoReplyRuleForm({ rule, actions, onSaved }: AutoReplyRuleFormProps) {
   const translate = useTranslations('admin.autoReplies');
   const [title, setTitle] = useState(rule?.title ?? '');
   const [keywordsText, setKeywordsText] = useState(rule?.keywords.join(', ') ?? '');
@@ -33,7 +42,7 @@ export function AutoReplyRuleForm({ rule, onSaved }: AutoReplyRuleFormProps) {
     event.preventDefault();
     const keywords = keywordsText.split(/[,\n]/).map((keyword) => keyword.trim()).filter(Boolean);
     startSaving(async () => {
-      const isSaved = await saveAutoReplyRule(rule?.id ?? null, {
+      const isSaved = await actions.save(rule?.id ?? null, {
         title,
         keywords,
         replyTexts,
@@ -47,8 +56,16 @@ export function AutoReplyRuleForm({ rule, onSaved }: AutoReplyRuleFormProps) {
 
   function handleDelete() {
     if (!rule || !window.confirm(translate('deleteQuestion', { title: rule.title }))) return;
-    startSaving(() => removeAutoReplyRule(rule.id));
+    startSaving(() => actions.remove(rule.id));
   }
+
+  function handleRestore() {
+    if (!rule || !window.confirm(translate('restoreQuestion', { title: rule.title }))) return;
+    startSaving(() => actions.restore?.(rule.id));
+  }
+
+  // On the page of a clinic a shared rule can only be replaced, and a replacement can only be taken back
+  const isDeletable = rule?.trigger === 'keywords' && !rule.baseRuleId && (rule.clinicId !== null || !actions.restore);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -94,17 +111,23 @@ export function AutoReplyRuleForm({ rule, onSaved }: AutoReplyRuleFormProps) {
         ))}
       </div>
       <p className="text-sm text-muted">
-        {translate('placeholdersHint')} <code dir="ltr">{'{searchLink}'}</code>, <code dir="ltr">{'{visitsLink}'}</code>
+        {translate('placeholdersHint')} <code dir="ltr">{'{searchLink}'}</code>, <code dir="ltr">{'{visitsLink}'}</code>,{' '}
+        <code dir="ltr">{'{workingHours}'}</code>
       </p>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <ToggleSwitch label={translate('enabled')} isOn={isEnabled} onChange={setIsEnabled} />
         <ToggleSwitch label={translate('callsOperator')} isOn={callsOperator} onChange={setCallsOperator} />
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
           <span role="status" className={message === 'invalid' ? 'text-danger' : 'text-success'}>
             {message && translate(message)}
           </span>
-          {rule?.trigger === 'keywords' && (
+          {actions.restore && rule?.baseRuleId && (
+            <Button variant="outline" onClick={handleRestore} disabled={isPending}>
+              {translate('restore')}
+            </Button>
+          )}
+          {isDeletable && (
             <Button variant="danger" onClick={handleDelete} disabled={isPending}>
               {translate('delete')}
             </Button>

@@ -287,6 +287,7 @@
       "conversations": "Conversations",
       "appointments": "Appointments",
       "clinics": "Clinics",
+      "sharedAutoReplies": "Shared auto-replies",
       "autoReplies": "Auto-replies",
       "connection": "WhatsApp connection",
       "signOut": "Sign out"
@@ -367,11 +368,14 @@
     },
     "autoReplies": {
       "description": "The assistant uses the first enabled rule whose keyword is found in the message. It answers in the patient’s language.",
+      "sharedDescription": "These rules work in every clinic that has not replaced them with its own.",
       "add": "New rule",
       "cancel": "Cancel",
       "enabled": "Enabled",
       "disabled": "Disabled",
       "callsOperator": "Calls an operator",
+      "changedByClinic": "Changed by the clinic",
+      "ownRule": "Clinic’s own",
       "ruleTitle": "Rule name",
       "keywords": "Keywords",
       "keywordsHint": "Separate with commas. The beginning of a word is enough: “price” also finds “prices”.",
@@ -380,7 +384,7 @@
         "ru": "Reply in Russian",
         "he": "Reply in Hebrew"
       },
-      "placeholdersHint": "Links that are filled in automatically:",
+      "placeholdersHint": "Filled in automatically:",
       "triggers": {
         "firstMessage": "Sent as an answer to the first message when no keyword matches.",
         "noMatch": "Sent when no other rule fits.",
@@ -391,7 +395,9 @@
       "saved": "Saved",
       "invalid": "Fill in all fields.",
       "delete": "Delete",
-      "deleteQuestion": "Delete the rule “{title}”?"
+      "deleteQuestion": "Delete the rule “{title}”?",
+      "restore": "Restore the shared one",
+      "restoreQuestion": "Restore the shared version of “{title}”? The changes of the clinic will be deleted."
     },
     "connection": {
       "description": "Every clinic has its own number. Until the token of a number is filled in, messages are only stored here and patients do not receive them.",
