@@ -1,0 +1,110 @@
+import { migrate } from 'drizzle-orm/libsql/migrator';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+// Each run gets its own empty database file. The line runs before the imports below
+vi.hoisted(() => {
+  const { mkdtempSync } = process.getBuiltinModule('node:fs');
+  const { tmpdir } = process.getBuiltinModule('node:os');
+  process.env.DATABASE_URL = `file:${mkdtempSync(`${tmpdir()}/israelmeds-`)}/test.db`;
+  process.env.WHATSAPP_ACCESS_TOKEN = '';
+});
+
+const { database } = await import('@/core/database/client');
+const { autoReplyRules } = await import('@/core/database/schema');
+const { defaultAutoReplyRules } = await import('@/products/whatsapp-desk/auto-replies/default-auto-reply-rules');
+const { handleIncomingMessage } = await import('@/products/whatsapp-desk/conversations/handle-incoming-message');
+const { parseWebhookPayload } = await import('@/products/whatsapp-desk/webhook/webhook-payload');
+const repository = await import('@/products/whatsapp-desk/conversations/conversation-repository');
+const { createAppointment } = await import('@/core/appointments/appointment-repository');
+
+function createPayload(message: object, contact: object) {
+  const value = {
+    metadata: { phone_number_id: '1' },
+    contacts: [contact],
+    messages: [{ timestamp: '1798000000', type: 'text', ...message }],
+  };
+  return { object: 'whatsapp_business_account', entry: [{ id: '1', changes: [{ field: 'messages', value }] }] };
+}
+
+async function receive(payload: unknown) {
+  for (const message of parseWebhookPayload(payload, '1').incomingMessages) await handleIncomingMessage(message);
+}
+
+beforeAll(async () => {
+  await migrate(database, { migrationsFolder: './drizzle' });
+  await database.insert(autoReplyRules).values(defaultAutoReplyRules);
+});
+
+describe('incoming WhatsApp messages', () => {
+  it('are stored once and answered once, even if WhatsApp repeats the webhook', async () => {
+    const payload = createPayload(
+      { id: 'wamid.1', from: '972500000010', from_user_id: 'IL.10', text: { body: 'How much is a crown?' } },
+      { wa_id: '972500000010', user_id: 'IL.10', profile: { name: 'Dana' } },
+    );
+    await receive(payload);
+    await receive(payload);
+
+    const [conversation] = await repository.getConversations();
+    expect(conversation).toMatchObject({ patientName: 'Dana', language: 'en', status: 'waitingForOperator', unreadCount: 1 });
+    const messages = await repository.getMessages(conversation!.id);
+    expect(messages.filter((message) => message.author === 'patient')).toHaveLength(1);
+    expect(messages.some((message) => message.deliveryStatus === 'simulated')).toBe(true);
+  });
+
+  it('join the same conversation when the phone number is hidden, and get no auto-reply after the hand-over', async () => {
+    const [before] = await repository.getConversations();
+    const messageCount = (await repository.getMessages(before!.id)).length;
+    await receive(
+      createPayload({ id: 'wamid.2', from_user_id: 'IL.10', text: { body: 'Haifa' } }, { user_id: 'IL.10' }),
+    );
+    expect(await repository.getConversations()).toHaveLength(1);
+    expect(await repository.getMessages(before!.id)).toHaveLength(messageCount + 1);
+  });
+
+  it('merge two conversations of one person when both identifiers become known', async () => {
+    const onlyPhone = { phoneNumber: '972500000011', whatsappUserId: null, name: 'Lev', language: 'ru' } as const;
+    const onlyUserId = { phoneNumber: null, whatsappUserId: 'IL.11', name: 'Lev', language: 'ru' } as const;
+    await repository.findOrCreateConversation(onlyPhone);
+    await repository.findOrCreateConversation(onlyUserId);
+    await receive(
+      createPayload(
+        { id: 'wamid.3', from: '972500000011', from_user_id: 'IL.11', text: { body: 'Привет' } },
+        { wa_id: '972500000011', user_id: 'IL.11' },
+      ),
+    );
+    const matching = (await repository.getConversations()).filter(({ patientName }) => patientName === 'Lev');
+    expect(matching).toHaveLength(1);
+    expect(matching[0]).toMatchObject({ patientPhone: '972500000011', whatsappUserId: 'IL.11' });
+  });
+
+  it('ignore messages addressed to another business number', () => {
+    const payload = createPayload({ id: 'wamid.4', from: '972500000012' }, {});
+    expect(parseWebhookPayload(payload, 'another number').incomingMessages).toEqual([]);
+  });
+});
+
+describe('links in replies', () => {
+  it('lead to the page in the language of the patient', async () => {
+    const { fillReplyPlaceholders } = await import('@/products/whatsapp-desk/auto-replies/fill-reply-placeholders');
+    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'en')).toBe('http://localhost:3000/ http://localhost:3000/visits');
+    expect(fillReplyPlaceholders('{searchLink} {visitsLink}', 'he')).toBe('http://localhost:3000/he http://localhost:3000/he/visits');
+  });
+});
+
+describe('appointments', () => {
+  it('cannot take one time slot twice', async () => {
+    const request = {
+      clinicId: 'palm-dental-center',
+      patientSessionId: 'test',
+      patientName: 'Dana',
+      patientPhone: '972500000010',
+      patientLocale: 'en',
+      treatmentId: 'fillings',
+      visitDate: '2026-12-21',
+      visitTime: '12:00',
+      hasWhatsappConsent: false,
+    } as const;
+    expect(await createAppointment(request)).toMatchObject({ status: 'new' });
+    expect(await createAppointment(request)).toBeNull();
+  });
+});

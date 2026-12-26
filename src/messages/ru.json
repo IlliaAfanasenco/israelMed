@@ -1,0 +1,398 @@
+{
+  "metadata": {
+    "title": "{name} Israel · Стоматологические клиники",
+    "description": "Найдите стоматологию в Израиле на карте, сравните клиники и отправьте заявку на приём."
+  },
+  "common": {
+    "close": "Закрыть",
+    "language": "Язык",
+    "demoData": "Демо-данные",
+    "demoClinics": "Это демо. Клиники, адреса, рейтинги и часы работы вымышлены."
+  },
+  "navigation": {
+    "label": "Главное меню",
+    "findClinics": "Поиск клиник",
+    "saved": "Избранное",
+    "compare": "Сравнение",
+    "howItWorks": "Как это работает",
+    "visits": "Мои визиты"
+  },
+  "cities": {
+    "telAviv": "Тель-Авив",
+    "jerusalem": "Иерусалим",
+    "haifa": "Хайфа",
+    "netanya": "Нетания",
+    "beerSheva": "Беэр-Шева"
+  },
+  "searchTitles": {
+    "telAviv": "Стоматологии в Тель-Авиве",
+    "jerusalem": "Стоматологии в Иерусалиме",
+    "haifa": "Стоматологии в Хайфе",
+    "netanya": "Стоматологии в Нетании",
+    "beerSheva": "Стоматологии в Беэр-Шеве"
+  },
+  "search": {
+    "clinicCount": "{count, plural, one {# клиника} few {# клиники} many {# клиник} other {# клиники}}",
+    "nothingFound": "Нет клиник с такими фильтрами",
+    "nothingFoundHint": "Уберите один из фильтров или выберите другой город."
+  },
+  "treatments": {
+    "implants": "Импланты",
+    "whitening": "Отбеливание",
+    "cleaning": "Чистка зубов",
+    "crowns": "Коронки",
+    "orthodontics": "Ортодонтия",
+    "kidsDentistry": "Детская стоматология",
+    "fillings": "Пломбы",
+    "rootCanal": "Лечение каналов",
+    "checkUp": "Осмотр",
+    "veneers": "Виниры"
+  },
+  "healthFunds": {
+    "clalit": "Клалит",
+    "maccabi": "Маккаби",
+    "meuhedet": "Меухедет",
+    "leumit": "Леумит",
+    "private": "Частный приём"
+  },
+  "spokenLanguages": {
+    "hebrew": "Иврит",
+    "english": "Английский",
+    "russian": "Русский",
+    "arabic": "Арабский",
+    "french": "Французский",
+    "amharic": "Амхарский"
+  },
+  "filters": {
+    "searchPlaceholder": "Клиника или процедура",
+    "city": "Город",
+    "treatment": "Процедура",
+    "healthFund": "Больничная касса",
+    "spokenLanguage": "Язык обслуживания",
+    "rating": "Рейтинг",
+    "openNow": "Открыто сейчас",
+    "allFilters": "Все фильтры",
+    "anyTreatment": "Процедура",
+    "anyHealthFund": "Касса",
+    "anyLanguage": "Любой язык",
+    "anyRating": "Любой рейтинг",
+    "ratingFrom": "{rating} и выше",
+    "clearAll": "Сбросить",
+    "showResults": "{count, plural, one {Показать # клинику} few {Показать # клиники} many {Показать # клиник} other {Показать # клиники}}"
+  },
+  "sorting": {
+    "label": "Сортировка:",
+    "recommended": "Рекомендуемые",
+    "distance": "По расстоянию",
+    "rating": "По рейтингу",
+    "reviews": "По числу отзывов"
+  },
+  "clinic": {
+    "view": "Подробнее",
+    "save": "Сохранить {name}",
+    "rating": "Рейтинг",
+    "distance": "{distance} км",
+    "treatments": "Процедуры",
+    "healthFunds": "Больничные кассы",
+    "languages": "Языки",
+    "openingHours": "Часы работы",
+    "openPage": "Страница клиники",
+    "backToSearch": "Вернуться к клиникам"
+  },
+  "openingStatus": {
+    "openUntil": "Открыто до {time}",
+    "closed": "Закрыто",
+    "opensToday": "Закрыто, откроется в {time}",
+    "opensOn": "Закрыто до {weekday} {time}"
+  },
+  "weekdays": {
+    "sunday": "Воскресенье",
+    "monday": "Понедельник",
+    "tuesday": "Вторник",
+    "wednesday": "Среда",
+    "thursday": "Четверг",
+    "friday": "Пятница",
+    "saturday": "Суббота"
+  },
+  "weekdaysShort": {
+    "sunday": "вс",
+    "monday": "пн",
+    "tuesday": "вт",
+    "wednesday": "ср",
+    "thursday": "чт",
+    "friday": "пт",
+    "saturday": "сб"
+  },
+  "map": {
+    "label": "Карта клиник",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить",
+    "locate": "Считать расстояние от меня",
+    "showStreets": "Карта улиц",
+    "showIllustrated": "Рисованная карта",
+    "showMap": "Карта",
+    "showList": "Список",
+    "locationProblems": {
+      "unavailable": "Не удалось определить ваше местоположение. Расстояния считаются от центра города.",
+      "tooFar": "Вы далеко от этого города, поэтому расстояния считаются от его центра."
+    }
+  },
+  "mapLabels": {
+    "telAviv": "Тель-Авив",
+    "oldNorth": "Старый Север",
+    "sarona": "Сарона",
+    "yarkonPark": "Парк Яркон",
+    "yarkonRiver": "Река Яркон",
+    "mediterraneanSea": "Средиземное\nморе",
+    "marina": "Марина\nТель-Авива",
+    "gordonBeach": "Пляж\nГордон",
+    "frishmanBeach": "Пляж\nФришман",
+    "bograshovBeach": "Пляж\nБуграшов",
+    "dizengoffSquare": "Площадь\nДизенгоф",
+    "habimaSquare": "Площадь\nГабима",
+    "carmelMarket": "Рынок\nКармель",
+    "rothschildBoulevard": "Бульвар\nРотшильда",
+    "nordau": "бул. Нордау",
+    "dizengoff": "Дизенгоф",
+    "arlozorov": "Арлозоров",
+    "ibnGabirol": "Ибн-Габироль",
+    "benYehuda": "Бен-Йехуда",
+    "haYarkon": "ха-Яркон",
+    "frishman": "Фришман",
+    "kaplan": "Каплан",
+    "bograshov": "Буграшов",
+    "sheinkin": "Шенкин",
+    "allenby": "Алленби",
+    "kingGeorge": "Кинг Джордж"
+  },
+  "saved": {
+    "title": "Избранные клиники",
+    "description": "Список хранится в этом браузере.",
+    "emptyTitle": "Пока ничего не сохранено",
+    "emptyDescription": "Нажмите на сердечко в карточке клиники, и она появится здесь.",
+    "findClinics": "Найти клинику"
+  },
+  "comparison": {
+    "title": "Сравнение клиник",
+    "description": "До трёх клиник рядом.",
+    "add": "Сравнить",
+    "addClinic": "Сравнить {name}",
+    "removeClinic": "Убрать {name}",
+    "selected": "К сравнению: {count} из 3",
+    "open": "Сравнить",
+    "clear": "Очистить",
+    "yes": "Да",
+    "no": "Нет",
+    "emptyTitle": "Нет клиник для сравнения",
+    "emptyDescription": "Отметьте «Сравнить» в карточках двух или трёх клиник.",
+    "onlyDifferences": "Только различия",
+    "differencesHint": "В этих строках клиники различаются",
+    "different": "есть различие",
+    "noDifferences": "По этим пунктам клиники не различаются."
+  },
+  "booking": {
+    "title": "Записаться на приём",
+    "stepProgress": "Шаг {step} из 2",
+    "steps": {
+      "visit": "Процедура и время",
+      "contact": "Ваши данные"
+    },
+    "next": "Далее",
+    "back": "Назад",
+    "chooseDay": "Выберите день",
+    "chooseTime": "Выберите время",
+    "israelTime": "Время Израиля",
+    "loadingSchedule": "Загружаем расписание",
+    "patientName": "Ваше имя",
+    "patientPhone": "Номер телефона",
+    "whatsappConsent": "Прислать ответ клиники в WhatsApp",
+    "demoNotice": "Это демо. Клиники вымышлены, а заявка попадёт в админ-панель этого проекта.",
+    "submit": "Отправить заявку",
+    "submitting": "Отправляем…",
+    "savedTitle": "Заявка отправлена",
+    "savedDescription": "Ответ клиники появится в разделе «Мои визиты».",
+    "backToClinics": "Вернуться к клиникам",
+    "errors": {
+      "invalidData": "Проверьте форму: некоторые поля заполнены неверно.",
+      "invalidPhone": "Проверьте номер телефона. Пример: 050-123-4567.",
+      "slotTaken": "Это время только что заняли. Выберите другое.",
+      "tooManyRequests": "У вас уже 5 предстоящих визитов. Отмените один, чтобы отправить новую заявку.",
+      "connection": "Нет связи с сервером. Попробуйте ещё раз."
+    }
+  },
+  "appointmentStatuses": {
+    "new": "Ждёт ответа клиники",
+    "confirmed": "Подтверждён",
+    "declined": "Отклонён",
+    "cancelled": "Отменён"
+  },
+  "visits": {
+    "title": "Мои визиты",
+    "description": "Заявки, отправленные из этого браузера.",
+    "emptyTitle": "Визитов пока нет",
+    "emptyDescription": "Выберите клинику и отправьте заявку на приём.",
+    "cancel": "Отменить визит",
+    "cancelQuestion": "Отменить этот визит?"
+  },
+  "howItWorks": {
+    "title": "Как это работает",
+    "steps": {
+      "search": {
+        "title": "Найдите клинику",
+        "description": "Выберите город, процедуру, больничную кассу и удобный язык. Список и карта меняются вместе."
+      },
+      "compare": {
+        "title": "Сравните",
+        "description": "Поставьте рядом до трёх клиник: процедуры, кассы, языки и рейтинг."
+      },
+      "request": {
+        "title": "Отправьте заявку",
+        "description": "Выберите свободный день и время и оставьте номер телефона."
+      },
+      "confirm": {
+        "title": "Получите ответ",
+        "description": "Клиника подтвердит или отклонит заявку. Ответ появится в «Моих визитах», а с вашего согласия придёт и в WhatsApp."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "description": "Возможно, адрес неверный или страницу перенесли.",
+    "goHome": "Найти клинику"
+  },
+  "error": {
+    "title": "Что-то пошло не так",
+    "description": "Не удалось загрузить страницу. Попробуйте ещё раз.",
+    "tryAgain": "Повторить"
+  },
+  "notifications": {
+    "confirmed": "Здравствуйте, {name}! Ваш визит в {clinic} подтверждён: {date}, {time}.",
+    "declined": "Здравствуйте, {name}. К сожалению, {clinic} не сможет принять вас {date} в {time}. Пожалуйста, выберите другое время на сайте."
+  },
+  "admin": {
+    "signIn": {
+      "description": "Войдите, чтобы отвечать пациентам и обрабатывать заявки.",
+      "password": "Пароль",
+      "submit": "Войти",
+      "notConfigured": "Заполните ADMIN_PASSWORD и ADMIN_SESSION_SECRET в .env.local или выполните «npm run setup».",
+      "errors": {
+        "wrongPassword": "Неверный пароль.",
+        "tooManyAttempts": "Слишком много попыток. Попробуйте через 15 минут."
+      }
+    },
+    "navigation": {
+      "label": "Меню админ-панели",
+      "overview": "Обзор",
+      "conversations": "Переписка",
+      "appointments": "Заявки",
+      "autoReplies": "Автоответы",
+      "connection": "Подключение WhatsApp",
+      "signOut": "Выйти"
+    },
+    "overview": {
+      "newAppointments": "Новые заявки на приём",
+      "waitingTitle": "Ждут оператора"
+    },
+    "conversationStatuses": {
+      "automatic": "Автоответчик",
+      "waitingForOperator": "Ждёт оператора",
+      "withOperator": "У оператора",
+      "closed": "Закрыт"
+    },
+    "conversations": {
+      "empty": "Здесь пока нет переписки.",
+      "allOpen": "Все открытые",
+      "unread": "{count, plural, one {# непрочитанное сообщение} few {# непрочитанных сообщения} many {# непрочитанных сообщений} other {# непрочитанного сообщения}}",
+      "chooseOne": "Выберите переписку",
+      "backToList": "Назад к списку",
+      "takeOver": "Взять себе",
+      "returnToAssistant": "Вернуть автоответчику",
+      "close": "Закрыть",
+      "messages": "Сообщения",
+      "replyPlaceholder": "Напишите ответ",
+      "send": "Отправить",
+      "replyErrors": {
+        "invalidText": "Напишите сообщение длиной до 4096 символов.",
+        "windowClosed": "WhatsApp разрешает свободные ответы только в течение 24 часов после последнего сообщения пациента. Ответить можно будет, когда пациент напишет снова.",
+        "notDelivered": "WhatsApp не принял сообщение. Причина указана под ним."
+      }
+    },
+    "messageAuthors": {
+      "patient": "Пациент",
+      "assistant": "Автоответчик",
+      "operator": "Оператор"
+    },
+    "deliveryStatuses": {
+      "received": "Получено",
+      "simulated": "Имитация, не отправлено",
+      "sent": "Отправлено",
+      "delivered": "Доставлено",
+      "read": "Прочитано",
+      "failed": "Не доставлено"
+    },
+    "testMessage": {
+      "open": "Тест",
+      "title": "Написать от имени пациента",
+      "description": "Проверка ответов автоответчика. WhatsApp не подключён, поэтому реально ничего не отправляется.",
+      "name": "Имя пациента",
+      "phone": "Номер телефона",
+      "text": "Сообщение",
+      "send": "Отправить тестовое сообщение",
+      "errors": {
+        "invalidData": "Проверьте номер телефона и текст.",
+        "whatsappConnected": "WhatsApp подключён, поэтому тестовые сообщения отключены."
+      }
+    },
+    "appointments": {
+      "description": "Заявки с сайта поиска клиник.",
+      "all": "Все",
+      "empty": "Заявок с таким статусом нет.",
+      "confirm": "Подтвердить",
+      "decline": "Отклонить",
+      "hasConsent": "Согласие на сообщения в WhatsApp есть",
+      "noConsent": "Согласия на сообщения в WhatsApp нет",
+      "results": {
+        "alreadyChanged": "Статус уже изменился. Обновите страницу.",
+        "notified": "Готово. Сообщение есть в разделе «Переписка».",
+        "notificationFailed": "Статус сохранён, но WhatsApp не принял сообщение. Позвоните пациенту.",
+        "noConsent": "Статус сохранён. Сообщение не отправлено: пациент не давал согласия на WhatsApp."
+      }
+    },
+    "autoReplies": {
+      "description": "Автоответчик берёт первое включённое правило, ключевое слово которого есть в сообщении, и отвечает на языке пациента.",
+      "add": "Новое правило",
+      "cancel": "Отмена",
+      "enabled": "Включено",
+      "disabled": "Выключено",
+      "callsOperator": "Зовёт оператора",
+      "ruleTitle": "Название правила",
+      "keywords": "Ключевые слова",
+      "keywordsHint": "Через запятую. Достаточно начала слова: «цен» найдёт и «цена», и «цены».",
+      "replyIn": {
+        "en": "Ответ на английском",
+        "ru": "Ответ на русском",
+        "he": "Ответ на иврите"
+      },
+      "placeholdersHint": "Ссылки, которые подставятся автоматически:",
+      "triggers": {
+        "firstMessage": "Отправляется в ответ на первое сообщение, если ключевых слов в нём нет.",
+        "noMatch": "Отправляется, если не подошло ни одно правило.",
+        "outsideWorkingHours": "Добавляется, если оператор вызван в нерабочее время.",
+        "keywords": "Отправляется, если в сообщении есть ключевое слово."
+      },
+      "save": "Сохранить",
+      "saved": "Сохранено",
+      "invalid": "Заполните все поля.",
+      "delete": "Удалить",
+      "deleteQuestion": "Удалить правило «{title}»?"
+    },
+    "connection": {
+      "connected": "WhatsApp подключён. Ответы действительно отправляются пациентам.",
+      "simulated": "WhatsApp не подключён. Сообщения только сохраняются здесь, пациенты их не получают.",
+      "webhookUrl": "Адрес webhook для кабинета Meta",
+      "settings": "Настройки в .env.local",
+      "filled": "Заполнено",
+      "empty": "Не заполнено"
+    }
+  }
+}

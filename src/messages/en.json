@@ -1,0 +1,398 @@
+{
+  "metadata": {
+    "title": "{name} Israel · Dental clinics",
+    "description": "Find a dental clinic in Israel on the map, compare clinics and request an appointment."
+  },
+  "common": {
+    "close": "Close",
+    "language": "Language",
+    "demoData": "Demo data",
+    "demoClinics": "Demo only. Clinics, addresses, ratings and hours are fictional."
+  },
+  "navigation": {
+    "label": "Main menu",
+    "findClinics": "Find clinics",
+    "saved": "Saved",
+    "compare": "Compare",
+    "howItWorks": "How it works",
+    "visits": "My visits"
+  },
+  "cities": {
+    "telAviv": "Tel Aviv",
+    "jerusalem": "Jerusalem",
+    "haifa": "Haifa",
+    "netanya": "Netanya",
+    "beerSheva": "Be’er Sheva"
+  },
+  "searchTitles": {
+    "telAviv": "Dental clinics in Tel Aviv",
+    "jerusalem": "Dental clinics in Jerusalem",
+    "haifa": "Dental clinics in Haifa",
+    "netanya": "Dental clinics in Netanya",
+    "beerSheva": "Dental clinics in Be’er Sheva"
+  },
+  "search": {
+    "clinicCount": "{count, plural, one {# clinic} other {# clinics}}",
+    "nothingFound": "No clinics match these filters",
+    "nothingFoundHint": "Remove a filter or choose another city."
+  },
+  "treatments": {
+    "implants": "Implants",
+    "whitening": "Teeth whitening",
+    "cleaning": "Dental cleaning",
+    "crowns": "Crowns",
+    "orthodontics": "Orthodontics",
+    "kidsDentistry": "Kids’ dentistry",
+    "fillings": "Fillings",
+    "rootCanal": "Root canal",
+    "checkUp": "Check-up",
+    "veneers": "Veneers"
+  },
+  "healthFunds": {
+    "clalit": "Clalit",
+    "maccabi": "Maccabi",
+    "meuhedet": "Meuhedet",
+    "leumit": "Leumit",
+    "private": "Private"
+  },
+  "spokenLanguages": {
+    "hebrew": "Hebrew",
+    "english": "English",
+    "russian": "Russian",
+    "arabic": "Arabic",
+    "french": "French",
+    "amharic": "Amharic"
+  },
+  "filters": {
+    "searchPlaceholder": "Search clinics or treatments",
+    "city": "City",
+    "treatment": "Treatment",
+    "healthFund": "Health fund",
+    "spokenLanguage": "Language spoken",
+    "rating": "Rating",
+    "openNow": "Open now",
+    "allFilters": "All filters",
+    "anyTreatment": "Treatment",
+    "anyHealthFund": "Health fund",
+    "anyLanguage": "Any language",
+    "anyRating": "Any rating",
+    "ratingFrom": "{rating} and above",
+    "clearAll": "Clear all",
+    "showResults": "{count, plural, one {Show # clinic} other {Show # clinics}}"
+  },
+  "sorting": {
+    "label": "Sort by:",
+    "recommended": "Recommended",
+    "distance": "Distance",
+    "rating": "Rating",
+    "reviews": "Most reviews"
+  },
+  "clinic": {
+    "view": "View clinic",
+    "save": "Save {name}",
+    "rating": "Rating",
+    "distance": "{distance} km",
+    "treatments": "Treatments",
+    "healthFunds": "Health funds",
+    "languages": "Languages",
+    "openingHours": "Opening hours",
+    "openPage": "Open clinic page",
+    "backToSearch": "Back to clinics"
+  },
+  "openingStatus": {
+    "openUntil": "Open until {time}",
+    "closed": "Closed",
+    "opensToday": "Closed, opens at {time}",
+    "opensOn": "Closed, opens {weekday} {time}"
+  },
+  "weekdays": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  },
+  "weekdaysShort": {
+    "sunday": "Sun",
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat"
+  },
+  "map": {
+    "label": "Map of clinics",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "locate": "Show distances from my location",
+    "showStreets": "Street map",
+    "showIllustrated": "Illustrated map",
+    "showMap": "Map",
+    "showList": "List",
+    "locationProblems": {
+      "unavailable": "Your location is not available. Distances are counted from the city centre.",
+      "tooFar": "You are far from this city, so distances are counted from its centre."
+    }
+  },
+  "mapLabels": {
+    "telAviv": "Tel Aviv",
+    "oldNorth": "Old North",
+    "sarona": "Sarona",
+    "yarkonPark": "Yarkon Park",
+    "yarkonRiver": "Yarkon River",
+    "mediterraneanSea": "Mediterranean\nSea",
+    "marina": "Tel Aviv\nMarina",
+    "gordonBeach": "Gordon\nBeach",
+    "frishmanBeach": "Frishman\nBeach",
+    "bograshovBeach": "Bograshov\nBeach",
+    "dizengoffSquare": "Dizengoff\nSquare",
+    "habimaSquare": "Habima\nSquare",
+    "carmelMarket": "Carmel\nMarket",
+    "rothschildBoulevard": "Rothschild\nBoulevard",
+    "nordau": "Sderot Nordau",
+    "dizengoff": "Dizengoff St",
+    "arlozorov": "Arlozorov St",
+    "ibnGabirol": "Ibn Gabirol St",
+    "benYehuda": "Ben Yehuda St",
+    "haYarkon": "HaYarkon St",
+    "frishman": "Frishman St",
+    "kaplan": "Kaplan St",
+    "bograshov": "Bograshov St",
+    "sheinkin": "Sheinkin St",
+    "allenby": "Allenby St",
+    "kingGeorge": "King George St"
+  },
+  "saved": {
+    "title": "Saved clinics",
+    "description": "The list is kept in this browser.",
+    "emptyTitle": "Nothing saved yet",
+    "emptyDescription": "Press the heart on a clinic card to keep it here.",
+    "findClinics": "Find clinics"
+  },
+  "comparison": {
+    "title": "Compare clinics",
+    "description": "Up to three clinics side by side.",
+    "add": "Compare",
+    "addClinic": "Compare {name}",
+    "removeClinic": "Remove {name}",
+    "selected": "{count} of 3 clinics to compare",
+    "open": "Compare",
+    "clear": "Clear",
+    "yes": "Yes",
+    "no": "No",
+    "emptyTitle": "No clinics to compare",
+    "emptyDescription": "Tick “Compare” on two or three clinic cards.",
+    "onlyDifferences": "Only differences",
+    "differencesHint": "Clinics differ in these rows",
+    "different": "different",
+    "noDifferences": "These clinics offer the same."
+  },
+  "booking": {
+    "title": "Request appointment",
+    "stepProgress": "Step {step} of 2",
+    "steps": {
+      "visit": "Treatment and time",
+      "contact": "Your details"
+    },
+    "next": "Next",
+    "back": "Back",
+    "chooseDay": "Choose a day",
+    "chooseTime": "Choose a time",
+    "israelTime": "Israel time",
+    "loadingSchedule": "Loading the schedule",
+    "patientName": "Your name",
+    "patientPhone": "Phone number",
+    "whatsappConsent": "Send me the clinic’s answer on WhatsApp",
+    "demoNotice": "Demo only. The clinics are fictional, and the request goes to this project’s admin panel.",
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "savedTitle": "Request sent",
+    "savedDescription": "The clinic’s answer will appear in “My visits”.",
+    "backToClinics": "Back to clinics",
+    "errors": {
+      "invalidData": "Check the form: some fields are filled in incorrectly.",
+      "invalidPhone": "Check the phone number. Example: 050-123-4567.",
+      "slotTaken": "This time has just been taken. Choose another one.",
+      "tooManyRequests": "You already have 5 upcoming visits. Cancel one to make a new request.",
+      "connection": "No connection to the server. Try again."
+    }
+  },
+  "appointmentStatuses": {
+    "new": "Waiting for the clinic",
+    "confirmed": "Confirmed",
+    "declined": "Declined",
+    "cancelled": "Cancelled"
+  },
+  "visits": {
+    "title": "My visits",
+    "description": "Requests sent from this browser.",
+    "emptyTitle": "No visits yet",
+    "emptyDescription": "Choose a clinic and request an appointment.",
+    "cancel": "Cancel visit",
+    "cancelQuestion": "Cancel this visit?"
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "steps": {
+      "search": {
+        "title": "Find a clinic",
+        "description": "Choose a city, a treatment, a health fund and the language you speak. The list and the map change together."
+      },
+      "compare": {
+        "title": "Compare",
+        "description": "Put up to three clinics side by side: treatments, health funds, languages and rating."
+      },
+      "request": {
+        "title": "Request an appointment",
+        "description": "Choose a free day and time and leave your phone number."
+      },
+      "confirm": {
+        "title": "Get the answer",
+        "description": "The clinic confirms or declines the request. The answer appears in “My visits” and, if you agree, on WhatsApp."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address may be wrong, or the page was moved.",
+    "goHome": "Find clinics"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "The page could not be loaded. Try again.",
+    "tryAgain": "Try again"
+  },
+  "notifications": {
+    "confirmed": "Hello {name}! Your visit to {clinic} is confirmed: {date}, {time}.",
+    "declined": "Hello {name}. Unfortunately, {clinic} cannot see you on {date} at {time}. Please choose another time on the website."
+  },
+  "admin": {
+    "signIn": {
+      "description": "Sign in to answer patients and appointment requests.",
+      "password": "Password",
+      "submit": "Sign in",
+      "notConfigured": "Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in .env.local, or run \"npm run setup\".",
+      "errors": {
+        "wrongPassword": "Wrong password.",
+        "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+      }
+    },
+    "navigation": {
+      "label": "Admin menu",
+      "overview": "Overview",
+      "conversations": "Conversations",
+      "appointments": "Appointments",
+      "autoReplies": "Auto-replies",
+      "connection": "WhatsApp connection",
+      "signOut": "Sign out"
+    },
+    "overview": {
+      "newAppointments": "New appointment requests",
+      "waitingTitle": "Waiting for an operator"
+    },
+    "conversationStatuses": {
+      "automatic": "Assistant",
+      "waitingForOperator": "Waiting for operator",
+      "withOperator": "With operator",
+      "closed": "Closed"
+    },
+    "conversations": {
+      "empty": "No conversations here.",
+      "allOpen": "All open",
+      "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+      "chooseOne": "Choose a conversation",
+      "backToList": "Back to conversations",
+      "takeOver": "Take over",
+      "returnToAssistant": "Return to assistant",
+      "close": "Close",
+      "messages": "Messages",
+      "replyPlaceholder": "Write a reply",
+      "send": "Send",
+      "replyErrors": {
+        "invalidText": "Write a message of up to 4,096 characters.",
+        "windowClosed": "WhatsApp allows free replies only within 24 hours after the patient’s last message. You can answer when the patient writes again.",
+        "notDelivered": "WhatsApp did not accept the message. The reason is shown under it."
+      }
+    },
+    "messageAuthors": {
+      "patient": "Patient",
+      "assistant": "Assistant",
+      "operator": "Operator"
+    },
+    "deliveryStatuses": {
+      "received": "Received",
+      "simulated": "Simulated, not sent",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read",
+      "failed": "Not delivered"
+    },
+    "testMessage": {
+      "open": "Test",
+      "title": "Message as a patient",
+      "description": "Checks how the assistant answers. WhatsApp is not connected, so nothing is really sent.",
+      "name": "Patient’s name",
+      "phone": "Phone number",
+      "text": "Message",
+      "send": "Send test message",
+      "errors": {
+        "invalidData": "Check the phone number and the message.",
+        "whatsappConnected": "Test messages are off because WhatsApp is connected."
+      }
+    },
+    "appointments": {
+      "description": "Requests from the clinic search website.",
+      "all": "All",
+      "empty": "No requests with this status.",
+      "confirm": "Confirm",
+      "decline": "Decline",
+      "hasConsent": "Agreed to WhatsApp messages",
+      "noConsent": "No consent to WhatsApp messages",
+      "results": {
+        "alreadyChanged": "The status has already changed. Refresh the page.",
+        "notified": "Done. The message is in Conversations.",
+        "notificationFailed": "The status is saved, but WhatsApp did not accept the message. Call the patient.",
+        "noConsent": "The status is saved. No message was sent, because the patient did not agree to WhatsApp."
+      }
+    },
+    "autoReplies": {
+      "description": "The assistant uses the first enabled rule whose keyword is found in the message. It answers in the patient’s language.",
+      "add": "New rule",
+      "cancel": "Cancel",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "callsOperator": "Calls an operator",
+      "ruleTitle": "Rule name",
+      "keywords": "Keywords",
+      "keywordsHint": "Separate with commas. The beginning of a word is enough: “price” also finds “prices”.",
+      "replyIn": {
+        "en": "Reply in English",
+        "ru": "Reply in Russian",
+        "he": "Reply in Hebrew"
+      },
+      "placeholdersHint": "Links that are filled in automatically:",
+      "triggers": {
+        "firstMessage": "Sent as an answer to the first message when no keyword matches.",
+        "noMatch": "Sent when no other rule fits.",
+        "outsideWorkingHours": "Added when an operator is called outside working hours.",
+        "keywords": "Sent when the message contains a keyword."
+      },
+      "save": "Save",
+      "saved": "Saved",
+      "invalid": "Fill in all fields.",
+      "delete": "Delete",
+      "deleteQuestion": "Delete the rule “{title}”?"
+    },
+    "connection": {
+      "connected": "WhatsApp is connected. Replies are really sent to patients.",
+      "simulated": "WhatsApp is not connected. Messages are only stored here, patients do not receive them.",
+      "webhookUrl": "Webhook address for the Meta dashboard",
+      "settings": "Settings in .env.local",
+      "filled": "Filled in",
+      "empty": "Empty"
+    }
+  }
+}

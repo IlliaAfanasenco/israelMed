@@ -1,0 +1,398 @@
+{
+  "metadata": {
+    "title": "{name} Israel · מרפאות שיניים",
+    "description": "מצאו מרפאת שיניים בישראל על המפה, השוו בין מרפאות ובקשו תור."
+  },
+  "common": {
+    "close": "סגירה",
+    "language": "שפה",
+    "demoData": "נתוני הדגמה",
+    "demoClinics": "הדגמה בלבד. המרפאות, הכתובות, הדירוגים ושעות הפתיחה בדויים."
+  },
+  "navigation": {
+    "label": "תפריט ראשי",
+    "findClinics": "חיפוש מרפאות",
+    "saved": "שמורים",
+    "compare": "השוואה",
+    "howItWorks": "איך זה עובד",
+    "visits": "התורים שלי"
+  },
+  "cities": {
+    "telAviv": "תל אביב",
+    "jerusalem": "ירושלים",
+    "haifa": "חיפה",
+    "netanya": "נתניה",
+    "beerSheva": "באר שבע"
+  },
+  "searchTitles": {
+    "telAviv": "מרפאות שיניים בתל אביב",
+    "jerusalem": "מרפאות שיניים בירושלים",
+    "haifa": "מרפאות שיניים בחיפה",
+    "netanya": "מרפאות שיניים בנתניה",
+    "beerSheva": "מרפאות שיניים בבאר שבע"
+  },
+  "search": {
+    "clinicCount": "{count, plural, one {מרפאה אחת} other {# מרפאות}}",
+    "nothingFound": "אין מרפאות שמתאימות לסינון",
+    "nothingFoundHint": "הסירו אחד מהסינונים או בחרו עיר אחרת."
+  },
+  "treatments": {
+    "implants": "שתלים",
+    "whitening": "הלבנת שיניים",
+    "cleaning": "ניקוי שיניים",
+    "crowns": "כתרים",
+    "orthodontics": "יישור שיניים",
+    "kidsDentistry": "רפואת שיניים לילדים",
+    "fillings": "סתימות",
+    "rootCanal": "טיפול שורש",
+    "checkUp": "בדיקה",
+    "veneers": "ציפויי שיניים"
+  },
+  "healthFunds": {
+    "clalit": "כללית",
+    "maccabi": "מכבי",
+    "meuhedet": "מאוחדת",
+    "leumit": "לאומית",
+    "private": "פרטי"
+  },
+  "spokenLanguages": {
+    "hebrew": "עברית",
+    "english": "אנגלית",
+    "russian": "רוסית",
+    "arabic": "ערבית",
+    "french": "צרפתית",
+    "amharic": "אמהרית"
+  },
+  "filters": {
+    "searchPlaceholder": "חיפוש מרפאה או טיפול",
+    "city": "עיר",
+    "treatment": "טיפול",
+    "healthFund": "קופת חולים",
+    "spokenLanguage": "שפת שירות",
+    "rating": "דירוג",
+    "openNow": "פתוח עכשיו",
+    "allFilters": "כל הסינונים",
+    "anyTreatment": "טיפול",
+    "anyHealthFund": "קופת חולים",
+    "anyLanguage": "כל השפות",
+    "anyRating": "כל דירוג",
+    "ratingFrom": "{rating} ומעלה",
+    "clearAll": "ניקוי הכול",
+    "showResults": "{count, plural, one {הצגת מרפאה אחת} other {הצגת # מרפאות}}"
+  },
+  "sorting": {
+    "label": "מיון:",
+    "recommended": "מומלצות",
+    "distance": "לפי מרחק",
+    "rating": "לפי דירוג",
+    "reviews": "לפי מספר ביקורות"
+  },
+  "clinic": {
+    "view": "לפרטי המרפאה",
+    "save": "שמירת {name}",
+    "rating": "דירוג",
+    "distance": "{distance} ק״מ",
+    "treatments": "טיפולים",
+    "healthFunds": "קופות חולים",
+    "languages": "שפות",
+    "openingHours": "שעות פתיחה",
+    "openPage": "לעמוד המרפאה",
+    "backToSearch": "חזרה למרפאות"
+  },
+  "openingStatus": {
+    "openUntil": "פתוח עד {time}",
+    "closed": "סגור",
+    "opensToday": "סגור, נפתח ב-{time}",
+    "opensOn": "סגור, נפתח ביום {weekday} {time}"
+  },
+  "weekdays": {
+    "sunday": "יום ראשון",
+    "monday": "יום שני",
+    "tuesday": "יום שלישי",
+    "wednesday": "יום רביעי",
+    "thursday": "יום חמישי",
+    "friday": "יום שישי",
+    "saturday": "שבת"
+  },
+  "weekdaysShort": {
+    "sunday": "א׳",
+    "monday": "ב׳",
+    "tuesday": "ג׳",
+    "wednesday": "ד׳",
+    "thursday": "ה׳",
+    "friday": "ו׳",
+    "saturday": "שבת"
+  },
+  "map": {
+    "label": "מפת מרפאות",
+    "zoomIn": "הגדלה",
+    "zoomOut": "הקטנה",
+    "locate": "מרחק מהמיקום שלי",
+    "showStreets": "מפת רחובות",
+    "showIllustrated": "מפה מאוירת",
+    "showMap": "מפה",
+    "showList": "רשימה",
+    "locationProblems": {
+      "unavailable": "לא ניתן לאתר את המיקום שלך. המרחקים מחושבים ממרכז העיר.",
+      "tooFar": "המיקום שלך רחוק מהעיר הזו, לכן המרחקים מחושבים ממרכזה."
+    }
+  },
+  "mapLabels": {
+    "telAviv": "תל אביב",
+    "oldNorth": "הצפון הישן",
+    "sarona": "שרונה",
+    "yarkonPark": "פארק הירקון",
+    "yarkonRiver": "נחל הירקון",
+    "mediterraneanSea": "הים\nהתיכון",
+    "marina": "מרינה\nתל אביב",
+    "gordonBeach": "חוף\nגורדון",
+    "frishmanBeach": "חוף\nפרישמן",
+    "bograshovBeach": "חוף\nבוגרשוב",
+    "dizengoffSquare": "כיכר\nדיזנגוף",
+    "habimaSquare": "כיכר\nהבימה",
+    "carmelMarket": "שוק\nהכרמל",
+    "rothschildBoulevard": "שדרות\nרוטשילד",
+    "nordau": "שדרות נורדאו",
+    "dizengoff": "דיזנגוף",
+    "arlozorov": "ארלוזורוב",
+    "ibnGabirol": "אבן גבירול",
+    "benYehuda": "בן יהודה",
+    "haYarkon": "הירקון",
+    "frishman": "פרישמן",
+    "kaplan": "קפלן",
+    "bograshov": "בוגרשוב",
+    "sheinkin": "שינקין",
+    "allenby": "אלנבי",
+    "kingGeorge": "המלך ג׳ורג׳"
+  },
+  "saved": {
+    "title": "מרפאות שמורות",
+    "description": "הרשימה נשמרת בדפדפן הזה.",
+    "emptyTitle": "עדיין לא שמרתם מרפאות",
+    "emptyDescription": "לחצו על הלב בכרטיס המרפאה כדי לשמור אותה כאן.",
+    "findClinics": "חיפוש מרפאות"
+  },
+  "comparison": {
+    "title": "השוואת מרפאות",
+    "description": "עד שלוש מרפאות זו לצד זו.",
+    "add": "השוואה",
+    "addClinic": "השוואת {name}",
+    "removeClinic": "הסרת {name}",
+    "selected": "{count} מתוך 3 מרפאות להשוואה",
+    "open": "השוואה",
+    "clear": "ניקוי",
+    "yes": "כן",
+    "no": "לא",
+    "emptyTitle": "אין מרפאות להשוואה",
+    "emptyDescription": "סמנו ״השוואה״ בכרטיסים של שתיים או שלוש מרפאות.",
+    "onlyDifferences": "רק הבדלים",
+    "differencesHint": "בשורות אלה יש הבדל בין המרפאות",
+    "different": "יש הבדל",
+    "noDifferences": "אין הבדלים בין המרפאות בנושאים אלה."
+  },
+  "booking": {
+    "title": "בקשת תור",
+    "stepProgress": "שלב {step} מתוך 2",
+    "steps": {
+      "visit": "טיפול ומועד",
+      "contact": "הפרטים שלך"
+    },
+    "next": "המשך",
+    "back": "חזרה",
+    "chooseDay": "בחרו יום",
+    "chooseTime": "בחרו שעה",
+    "israelTime": "שעון ישראל",
+    "loadingSchedule": "טוען את לוח הזמנים",
+    "patientName": "השם שלך",
+    "patientPhone": "מספר טלפון",
+    "whatsappConsent": "שלחו לי את תשובת המרפאה ב-WhatsApp",
+    "demoNotice": "הדגמה בלבד. המרפאות בדויות, והבקשה תגיע לממשק הניהול של הפרויקט.",
+    "submit": "שליחת בקשה",
+    "submitting": "שולח…",
+    "savedTitle": "הבקשה נשלחה",
+    "savedDescription": "תשובת המרפאה תופיע ב״התורים שלי״.",
+    "backToClinics": "חזרה למרפאות",
+    "errors": {
+      "invalidData": "בדקו את הטופס: חלק מהשדות מולאו באופן שגוי.",
+      "invalidPhone": "בדקו את מספר הטלפון. לדוגמה: 050-123-4567.",
+      "slotTaken": "השעה הזו נתפסה זה עתה. בחרו שעה אחרת.",
+      "tooManyRequests": "יש לך כבר 5 תורים קרובים. בטלו אחד כדי לשלוח בקשה חדשה.",
+      "connection": "אין חיבור לשרת. נסו שוב."
+    }
+  },
+  "appointmentStatuses": {
+    "new": "ממתין לתשובת המרפאה",
+    "confirmed": "אושר",
+    "declined": "נדחה",
+    "cancelled": "בוטל"
+  },
+  "visits": {
+    "title": "התורים שלי",
+    "description": "בקשות שנשלחו מהדפדפן הזה.",
+    "emptyTitle": "אין עדיין תורים",
+    "emptyDescription": "בחרו מרפאה ובקשו תור.",
+    "cancel": "ביטול התור",
+    "cancelQuestion": "לבטל את התור?"
+  },
+  "howItWorks": {
+    "title": "איך זה עובד",
+    "steps": {
+      "search": {
+        "title": "מצאו מרפאה",
+        "description": "בחרו עיר, טיפול, קופת חולים ושפה. הרשימה והמפה מתעדכנות יחד."
+      },
+      "compare": {
+        "title": "השוו",
+        "description": "הציגו עד שלוש מרפאות זו לצד זו: טיפולים, קופות חולים, שפות ודירוג."
+      },
+      "request": {
+        "title": "בקשו תור",
+        "description": "בחרו יום ושעה פנויים והשאירו מספר טלפון."
+      },
+      "confirm": {
+        "title": "קבלו תשובה",
+        "description": "המרפאה תאשר או תדחה את הבקשה. התשובה תופיע ב״התורים שלי״, ובהסכמתכם גם ב-WhatsApp."
+      }
+    }
+  },
+  "notFound": {
+    "title": "העמוד לא נמצא",
+    "description": "ייתכן שהכתובת שגויה או שהעמוד הועבר.",
+    "goHome": "חיפוש מרפאות"
+  },
+  "error": {
+    "title": "משהו השתבש",
+    "description": "לא ניתן לטעון את העמוד. נסו שוב.",
+    "tryAgain": "ניסיון נוסף"
+  },
+  "notifications": {
+    "confirmed": "שלום {name}! התור שלך ב-{clinic} אושר: {date}, {time}.",
+    "declined": "שלום {name}. לצערנו, {clinic} לא תוכל לקבל אותך ב{date} בשעה {time}. אפשר לבחור מועד אחר באתר."
+  },
+  "admin": {
+    "signIn": {
+      "description": "היכנסו כדי לענות למטופלים ולטפל בבקשות.",
+      "password": "סיסמה",
+      "submit": "כניסה",
+      "notConfigured": "הגדירו ADMIN_PASSWORD ו-ADMIN_SESSION_SECRET בקובץ .env.local, או הריצו npm run setup.",
+      "errors": {
+        "wrongPassword": "סיסמה שגויה.",
+        "tooManyAttempts": "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות."
+      }
+    },
+    "navigation": {
+      "label": "תפריט ניהול",
+      "overview": "סקירה",
+      "conversations": "שיחות",
+      "appointments": "בקשות לתור",
+      "autoReplies": "מענה אוטומטי",
+      "connection": "חיבור WhatsApp",
+      "signOut": "יציאה"
+    },
+    "overview": {
+      "newAppointments": "בקשות חדשות לתור",
+      "waitingTitle": "ממתינים לנציג"
+    },
+    "conversationStatuses": {
+      "automatic": "מענה אוטומטי",
+      "waitingForOperator": "ממתין לנציג",
+      "withOperator": "בטיפול נציג",
+      "closed": "סגור"
+    },
+    "conversations": {
+      "empty": "אין כאן שיחות.",
+      "allOpen": "כל הפתוחות",
+      "unread": "{count, plural, one {הודעה אחת שלא נקראה} other {# הודעות שלא נקראו}}",
+      "chooseOne": "בחרו שיחה",
+      "backToList": "חזרה לרשימה",
+      "takeOver": "לקחת לטיפול",
+      "returnToAssistant": "להחזיר למענה אוטומטי",
+      "close": "סגירה",
+      "messages": "הודעות",
+      "replyPlaceholder": "כתבו תשובה",
+      "send": "שליחה",
+      "replyErrors": {
+        "invalidText": "כתבו הודעה של עד 4,096 תווים.",
+        "windowClosed": "WhatsApp מאפשר תשובה חופשית רק תוך 24 שעות מההודעה האחרונה של המטופל. אפשר יהיה לענות כשהמטופל יכתוב שוב.",
+        "notDelivered": "WhatsApp לא קיבל את ההודעה. הסיבה מופיעה מתחתיה."
+      }
+    },
+    "messageAuthors": {
+      "patient": "מטופל",
+      "assistant": "מענה אוטומטי",
+      "operator": "נציג"
+    },
+    "deliveryStatuses": {
+      "received": "התקבלה",
+      "simulated": "הדמיה, לא נשלחה",
+      "sent": "נשלחה",
+      "delivered": "נמסרה",
+      "read": "נקראה",
+      "failed": "לא נמסרה"
+    },
+    "testMessage": {
+      "open": "בדיקה",
+      "title": "הודעה בשם מטופל",
+      "description": "בדיקה של המענה האוטומטי. WhatsApp אינו מחובר, ולכן שום דבר לא נשלח בפועל.",
+      "name": "שם המטופל",
+      "phone": "מספר טלפון",
+      "text": "הודעה",
+      "send": "שליחת הודעת בדיקה",
+      "errors": {
+        "invalidData": "בדקו את מספר הטלפון ואת ההודעה.",
+        "whatsappConnected": "הודעות בדיקה כבויות כי WhatsApp מחובר."
+      }
+    },
+    "appointments": {
+      "description": "בקשות מאתר חיפוש המרפאות.",
+      "all": "הכול",
+      "empty": "אין בקשות במצב הזה.",
+      "confirm": "אישור",
+      "decline": "דחייה",
+      "hasConsent": "יש הסכמה להודעות WhatsApp",
+      "noConsent": "אין הסכמה להודעות WhatsApp",
+      "results": {
+        "alreadyChanged": "המצב כבר השתנה. רעננו את העמוד.",
+        "notified": "בוצע. ההודעה נמצאת ב״שיחות״.",
+        "notificationFailed": "המצב נשמר, אבל WhatsApp לא קיבל את ההודעה. התקשרו למטופל.",
+        "noConsent": "המצב נשמר. לא נשלחה הודעה כי המטופל לא הסכים לקבל WhatsApp."
+      }
+    },
+    "autoReplies": {
+      "description": "המענה האוטומטי משתמש בכלל הפעיל הראשון שמילת המפתח שלו מופיעה בהודעה, ועונה בשפת המטופל.",
+      "add": "כלל חדש",
+      "cancel": "ביטול",
+      "enabled": "פעיל",
+      "disabled": "כבוי",
+      "callsOperator": "מזמן נציג",
+      "ruleTitle": "שם הכלל",
+      "keywords": "מילות מפתח",
+      "keywordsHint": "הפרידו בפסיקים. מספיקה תחילת המילה: ״מחיר״ ימצא גם ״מחירים״.",
+      "replyIn": {
+        "en": "תשובה באנגלית",
+        "ru": "תשובה ברוסית",
+        "he": "תשובה בעברית"
+      },
+      "placeholdersHint": "קישורים שמתמלאים אוטומטית:",
+      "triggers": {
+        "firstMessage": "נשלח כתשובה להודעה הראשונה כשאין בה מילת מפתח.",
+        "noMatch": "נשלח כשאף כלל אחר לא מתאים.",
+        "outsideWorkingHours": "מתווסף כשנציג מוזמן מחוץ לשעות העבודה.",
+        "keywords": "נשלח כשההודעה מכילה מילת מפתח."
+      },
+      "save": "שמירה",
+      "saved": "נשמר",
+      "invalid": "מלאו את כל השדות.",
+      "delete": "מחיקה",
+      "deleteQuestion": "למחוק את הכלל ״{title}״?"
+    },
+    "connection": {
+      "connected": "WhatsApp מחובר. התשובות נשלחות למטופלים בפועל.",
+      "simulated": "WhatsApp אינו מחובר. ההודעות נשמרות כאן בלבד והמטופלים אינם מקבלים אותן.",
+      "webhookUrl": "כתובת webhook ללוח הבקרה של Meta",
+      "settings": "הגדרות בקובץ .env.local",
+      "filled": "מולא",
+      "empty": "ריק"
+    }
+  }
+}

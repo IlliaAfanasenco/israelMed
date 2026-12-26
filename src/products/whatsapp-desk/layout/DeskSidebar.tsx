@@ -1,0 +1,88 @@
+'use client';
+
+import clsx from 'clsx';
+import { Bot, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { brand } from '@/config/brand';
+import { Link, usePathname } from '@/i18n/navigation';
+import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
+import { ToothPinLogo } from '@/ui/ToothPinLogo';
+import { signOut } from '../authentication/authentication-actions';
+
+const navigationItems = [
+  { href: '/admin', labelKey: 'overview', Icon: LayoutDashboard },
+  { href: '/admin/conversations', labelKey: 'conversations', Icon: MessagesSquare },
+  { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays },
+  { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot },
+  { href: '/admin/connection', labelKey: 'connection', Icon: PlugZap },
+] as const;
+
+interface DeskSidebarProps {
+  waitingConversationCount: number;
+  newAppointmentCount: number;
+}
+
+export function DeskSidebar({ waitingConversationCount, newAppointmentCount }: DeskSidebarProps) {
+  const translate = useTranslations('admin.navigation');
+  const pathname = usePathname();
+  const counters: Partial<Record<(typeof navigationItems)[number]['labelKey'], number>> = {
+    conversations: waitingConversationCount,
+    appointments: newAppointmentCount,
+  };
+
+  return (
+    <aside className="flex shrink-0 flex-col border-line bg-surface max-lg:border-b lg:w-58 lg:border-e">
+      <div className="flex items-center gap-2 px-4 py-3 lg:py-3.5">
+        <ToothPinLogo className="h-7" />
+        <span className="heading-tight text-base font-bold">{brand.whatsappDeskName}</span>
+        <div className="ms-auto flex lg:hidden">
+          <LanguageSwitcher />
+          <SignOutButton label={translate('signOut')} isIconOnly />
+        </div>
+      </div>
+      <nav aria-label={translate('label')} className="flex-1 max-lg:overflow-x-auto">
+        <ul className="flex gap-0.5 px-2 max-lg:pb-2 lg:flex-col">
+          {navigationItems.map(({ href, labelKey, Icon }) => {
+            const isCurrent = href === '/admin' ? pathname === href : pathname.startsWith(href);
+            const counter = counters[labelKey] ?? 0;
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={clsx(
+                    'flex min-h-11 items-center gap-2.5 lg:min-h-9 rounded-lg px-3 whitespace-nowrap',
+                    isCurrent ? 'bg-brand font-semibold text-white' : 'hover:bg-brand-soft',
+                  )}
+                >
+                  <Icon className="size-4.5 shrink-0" aria-hidden="true" />
+                  {translate(labelKey)}
+                  {counter > 0 && (
+                    <span className="ms-auto flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-star px-1.5 text-xs font-bold text-ink">
+                      {counter}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <div className="flex items-center justify-between border-t border-line p-2 max-lg:hidden">
+        <LanguageSwitcher />
+        <SignOutButton label={translate('signOut')} />
+      </div>
+    </aside>
+  );
+}
+
+function SignOutButton({ label, isIconOnly = false }: { label: string; isIconOnly?: boolean }) {
+  return (
+    <form action={signOut}>
+      <button type="submit" className="flex min-h-11 items-center gap-2 lg:min-h-9 rounded-lg px-3 hover:bg-brand-soft">
+        <LogOut className="size-4.5 rtl:rotate-180" aria-hidden="true" />
+        <span className={clsx(isIconOnly && 'sr-only')}>{label}</span>
+      </button>
+    </form>
+  );
+}

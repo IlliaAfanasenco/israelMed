@@ -1,0 +1,49 @@
+import { getOpeningStatus } from '@/core/clinics/opening-hours';
+import type { Locale } from '@/i18n/routing';
+import type { AutoReplyRule } from '../conversations/conversation.types';
+import { deskWorkingHours } from './desk-working-hours';
+import { containsKeyword } from './contains-keyword';
+
+interface AutoReplyInput {
+  rules: AutoReplyRule[];
+  messageText: string;
+  language: Locale;
+  isFirstMessage: boolean;
+  moment: Date;
+}
+
+interface AutoReplyDecision {
+  replies: string[];
+  /** The conversation is handed over to a person. */
+  callsOperator: boolean;
+}
+
+/**
+ * Decides how to answer, in this order:
+ * 1. the first enabled rule whose keyword is found in the message;
+ * 2. the greeting, if this is the first message;
+ * 3. the "no match" reply.
+ * If an operator is called outside working hours, one more reply explains when they will answer.
+ */
+export function chooseAutoReplies(input: AutoReplyInput): AutoReplyDecision {
+  const enabledRules = input.rules
+    .filter((rule) => rule.isEnabled)
+    .sort((first, second) => first.priority - second.priority);
+
+  const matchedRule =
+    enabledRules.find((rule) => rule.trigger === 'keywords' && containsKeyword(input.messageText, rule.keywords)) ??
+    (input.isFirstMessage ? enabledRules.find((rule) => rule.trigger === 'firstMessage') : undefined) ??
+    enabledRules.find((rule) => rule.trigger === 'noMatch');
+
+  // Without a suitable rule the message must not be lost, so a person takes over
+  if (!matchedRule) return { replies: [], callsOperator: true };
+
+  const replies = [matchedRule.replyTexts[input.language]];
+  const isDeskOpen = getOpeningStatus(deskWorkingHours, input.moment).isOpen;
+  if (matchedRule.callsOperator && !isDeskOpen) {
+    const outsideHoursRule = enabledRules.find((rule) => rule.trigger === 'outsideWorkingHours');
+    if (outsideHoursRule) replies.push(outsideHoursRule.replyTexts[input.language]);
+  }
+
+  return { replies: replies.filter(Boolean), callsOperator: matchedRule.callsOperator };
+}
