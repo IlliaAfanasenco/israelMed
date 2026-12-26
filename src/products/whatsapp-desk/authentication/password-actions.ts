@@ -31,6 +31,7 @@ export async function changeOwnPassword(
   await changeAccountAccess(staff.id, {
     passwordHash: await hashPassword(newPassword.data),
     mustChangePassword: false,
+    temporaryPasswordExpiresAt: null,
   });
   await startStaffSession(staff.id);
   redirect({ href: '/admin', locale: await getLocale() });

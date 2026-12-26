@@ -278,7 +278,8 @@
       "notConfigured": "No accounts yet. Create the first administrator in the terminal: npm run admin:create",
       "errors": {
         "wrongCredentials": "Wrong email or password.",
-        "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+        "tooManyAttempts": "Too many attempts. Try again in 15 minutes.",
+        "temporaryPasswordExpired": "The temporary password has expired. Ask an administrator to reset it."
       }
     },
     "navigation": {
@@ -482,14 +483,15 @@
       "you": "This is you",
       "active": "Active",
       "inactive": "Switched off",
-      "passwordNotChanged": "Temporary password",
+      "temporaryPasswordUntil": "Temporary password until {date}",
+      "temporaryPasswordExpired": "Temporary password expired",
       "savePosition": "Save the role",
       "resetPassword": "Reset the password",
       "resetQuestion": "Reset the password of {name}? The person will be signed out on all devices.",
       "switchOff": "Switch off",
       "switchOn": "Switch on",
       "temporaryPassword": "Temporary password",
-      "temporaryPasswordHint": "It is shown only once. Give it to the person: after signing in they will have to choose their own.",
+      "temporaryPasswordHint": "It is shown only once and works for {days} days. Give it to the person: after signing in they will have to choose their own.",
       "copy": "Copy",
       "copied": "Copied",
       "passwordSaved": "I have saved it",

@@ -1,6 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
 import { migrate } from 'drizzle-orm/libsql/migrator';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeRequest, RedirectError } from './fake-request';
 import { addStaff, clinicA, clinicB, signInAs } from './staff-fixtures';
 import { database } from '@/core/database/client';
@@ -193,6 +193,42 @@ describe('a temporary password', () => {
     fakeRequest.cookies.set('staff_session', oldSession);
     await expect(requireClinicAccess()).rejects.toThrow(new RedirectError('/admin/sign-in'));
     expect((await signIn(null, createForm({ email, password: temporaryPassword })))?.error).toBe('wrongCredentials');
+  });
+
+  describe('after 7 days', () => {
+    const day = 24 * 60 * 60 * 1000;
+    const moveTime = (milliseconds: number) =>
+      vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + milliseconds });
+    const signInWith = (password: string) => signIn(null, createForm({ email, password }));
+
+    afterEach(() => void vi.useRealTimers());
+
+    it('still works a minute before the end, but the open session ends with it', async () => {
+      moveTime(7 * day - 60_000);
+      await expect(signInWith(temporaryPassword)).rejects.toThrow(new RedirectError('/admin'));
+      moveTime(2 * 60_000);
+      await expect(change(temporaryPassword, ownPassword)).rejects.toThrow(new RedirectError('/admin/sign-in'));
+    });
+
+    it('does not open the admin panel, and only its owner learns why', async () => {
+      moveTime(7 * day);
+      expect((await signInWith(temporaryPassword))?.error).toBe('temporaryPasswordExpired');
+      expect((await signInWith('a wrong password'))?.error).toBe('wrongCredentials');
+    });
+
+    it('works again after a reset', async () => {
+      moveTime(8 * day);
+      await signInAs('administratorA');
+      const newPassword = await resetStaffPassword((await findAccount(email)).id);
+      await expect(signInWith(newPassword!)).rejects.toThrow(new RedirectError('/admin'));
+    });
+
+    it('the own password has no such limit', async () => {
+      await expect(change(temporaryPassword, ownPassword)).rejects.toThrow(new RedirectError('/admin'));
+      moveTime(30 * day);
+      await expect(signInWith(ownPassword)).rejects.toThrow(new RedirectError('/admin'));
+      expect((await requireClinicAccess()).clinic.id).toBe(clinicA);
+    });
   });
 
   it('is needed again after a reset', async () => {

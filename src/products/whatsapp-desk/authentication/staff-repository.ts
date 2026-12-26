@@ -39,6 +39,7 @@ export async function getManagedStaff(managedStaff: ManagedStaff) {
       clinicName: clinics.name,
       isActive: staffAccounts.isActive,
       mustChangePassword: staffAccounts.mustChangePassword,
+      temporaryPasswordExpiresAt: staffAccounts.temporaryPasswordExpiresAt,
     })
     .from(staffAccounts)
     .leftJoin(clinics, eq(clinics.id, staffAccounts.clinicId))
@@ -56,7 +57,7 @@ export async function findActiveAccount(email: string): Promise<StaffAccount | u
 
 export type NewAccount = Pick<
   StaffAccount,
-  'email' | 'name' | 'role' | 'clinicId' | 'passwordHash' | 'mustChangePassword'
+  'email' | 'name' | 'role' | 'clinicId' | 'passwordHash' | 'mustChangePassword' | 'temporaryPasswordExpiresAt'
 >;
 
 /** Returns false when the email is already used. */
@@ -79,11 +80,15 @@ export async function createPlatformAdministrator(input: z.input<typeof newAdmin
     clinicId: null,
     passwordHash: await hashPassword(password),
     mustChangePassword: false,
+    temporaryPasswordExpiresAt: null,
   });
 }
 
 export type AccountChanges = Partial<
-  Pick<StaffAccount, 'role' | 'clinicId' | 'isActive' | 'passwordHash' | 'mustChangePassword'>
+  Pick<
+    StaffAccount,
+    'role' | 'clinicId' | 'isActive' | 'passwordHash' | 'mustChangePassword' | 'temporaryPasswordExpiresAt'
+  >
 >;
 export type AccountChangeResult = 'changed' | 'notFound' | 'lastPlatformAdministrator';
 

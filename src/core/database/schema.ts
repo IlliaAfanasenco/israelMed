@@ -225,6 +225,8 @@ export const staffAccounts = sqliteTable(
     name: text('name').notNull(),
     passwordHash: text('password_hash').notNull(),
     mustChangePassword: integer('must_change_password', { mode: 'boolean' }).notNull().default(false),
+    /** Empty when the person has chosen the password. */
+    temporaryPasswordExpiresAt: integer('temporary_password_expires_at', { mode: 'timestamp_ms' }),
     role: text('role', { enum: staffRoles }).notNull(),
     /** Empty only for platform administrators. */
     clinicId: text('clinic_id').references(() => clinics.id),

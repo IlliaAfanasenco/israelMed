@@ -278,7 +278,8 @@
       "notConfigured": "עדיין אין חשבונות. צרו את המנהל הראשון במסוף: npm run admin:create",
       "errors": {
         "wrongCredentials": "האימייל או הסיסמה שגויים.",
-        "tooManyAttempts": "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות."
+        "tooManyAttempts": "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות.",
+        "temporaryPasswordExpired": "תוקף הסיסמה הזמנית פג. בקשו ממנהל לאפס אותה."
       }
     },
     "navigation": {
@@ -482,14 +483,15 @@
       "you": "זה החשבון שלכם",
       "active": "פעיל",
       "inactive": "מושבת",
-      "passwordNotChanged": "סיסמה זמנית",
+      "temporaryPasswordUntil": "סיסמה זמנית עד {date}",
+      "temporaryPasswordExpired": "הסיסמה הזמנית פגה",
       "savePosition": "שמירת התפקיד",
       "resetPassword": "איפוס סיסמה",
       "resetQuestion": "לאפס את הסיסמה של {name}? החשבון ינותק מכל המכשירים.",
       "switchOff": "השבתה",
       "switchOn": "הפעלה",
       "temporaryPassword": "סיסמה זמנית",
-      "temporaryPasswordHint": "מוצגת פעם אחת בלבד. מסרו אותה לאיש הצוות: אחרי הכניסה יהיה צריך לבחור סיסמה אישית.",
+      "temporaryPasswordHint": "מוצגת פעם אחת בלבד ותקפה ל-{days} ימים. מסרו אותה לאיש הצוות: אחרי הכניסה יהיה צריך לבחור סיסמה אישית.",
       "copy": "העתקה",
       "copied": "הועתק",
       "passwordSaved": "שמרתי את הסיסמה",

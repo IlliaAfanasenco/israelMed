@@ -29,6 +29,13 @@
       "when": 1798296897638,
       "tag": "0003_clinic_hours_in_auto_reply",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798309486173,
+      "tag": "0004_temporary_password_expiry",
+      "breakpoints": true
     }
   ]
 }

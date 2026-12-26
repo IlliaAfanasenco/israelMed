@@ -6,7 +6,6 @@ import { z } from 'zod';
 import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import { staffRoles } from '@/core/database/schema';
 import { requirePlatformAdministrator, requireStaffManager } from '../authentication/clinic-access';
-import { hashPassword } from '../authentication/password-hash';
 import {
   changeAccountAccess,
   createAccount,
@@ -47,13 +46,8 @@ export async function createStaffMember(
   }
   if (!person.success || !position) return { error: 'invalidData' };
 
-  const temporaryPassword = createTemporaryPassword();
-  const isCreated = await createAccount({
-    ...person.data,
-    ...position,
-    passwordHash: await hashPassword(temporaryPassword),
-    mustChangePassword: true,
-  });
+  const { temporaryPassword, accountFields } = await createTemporaryPassword();
+  const isCreated = await createAccount({ ...person.data, ...position, ...accountFields });
   if (!isCreated) return { error: 'emailTaken' };
   revalidatePath('/', 'layout');
   return { temporaryPassword };
@@ -62,9 +56,8 @@ export async function createStaffMember(
 /** Returns null when this person cannot be managed or does not exist. */
 export async function resetStaffPassword(accountId: string): Promise<string | null> {
   const { managedStaff } = await requireStaffManager();
-  const temporaryPassword = createTemporaryPassword();
-  const changes = { passwordHash: await hashPassword(temporaryPassword), mustChangePassword: true };
-  const result = await changeAccountAccess(z.string().parse(accountId), changes, managedStaff);
+  const { temporaryPassword, accountFields } = await createTemporaryPassword();
+  const result = await changeAccountAccess(z.string().parse(accountId), accountFields, managedStaff);
   revalidatePath('/', 'layout');
   return result === 'changed' ? temporaryPassword : null;
 }

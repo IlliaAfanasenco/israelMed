@@ -16,6 +16,7 @@ export default async function StaffPage() {
     getClinicAccess(),
   ]);
   const clinicOptions = clinics?.map(({ id, name }) => ({ id, name }));
+  const now = new Date();
   const firstClinicId = clinic?.id ?? clinicOptions?.[0]?.id;
 
   return (
@@ -30,7 +31,14 @@ export default async function StaffPage() {
         <ul className="flex flex-col gap-3">
           {people.map((person) => (
             <li key={person.id}>
-              <StaffCard person={person} isCurrentPerson={person.id === staff.id} clinics={clinicOptions} />
+              <StaffCard
+                person={person}
+                isTemporaryPasswordExpired={
+                  person.temporaryPasswordExpiresAt !== null && person.temporaryPasswordExpiresAt <= now
+                }
+                isCurrentPerson={person.id === staff.id}
+                clinics={clinicOptions}
+              />
             </li>
           ))}
         </ul>

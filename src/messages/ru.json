@@ -278,7 +278,8 @@
       "notConfigured": "Учётных записей пока нет. Создайте первого администратора в терминале: npm run admin:create",
       "errors": {
         "wrongCredentials": "Неверный email или пароль.",
-        "tooManyAttempts": "Слишком много попыток. Попробуйте через 15 минут."
+        "tooManyAttempts": "Слишком много попыток. Попробуйте через 15 минут.",
+        "temporaryPasswordExpired": "Временный пароль истёк. Попросите администратора сбросить его."
       }
     },
     "navigation": {
@@ -482,14 +483,15 @@
       "you": "Это вы",
       "active": "Работает",
       "inactive": "Отключён",
-      "passwordNotChanged": "Временный пароль",
+      "temporaryPasswordUntil": "Временный пароль до {date}",
+      "temporaryPasswordExpired": "Временный пароль истёк",
       "savePosition": "Сохранить роль",
       "resetPassword": "Сбросить пароль",
       "resetQuestion": "Сбросить пароль ({name})? Сотрудник выйдет на всех устройствах.",
       "switchOff": "Отключить",
       "switchOn": "Включить",
       "temporaryPassword": "Временный пароль",
-      "temporaryPasswordHint": "Показывается только один раз. Передайте его сотруднику: после входа он задаст свой.",
+      "temporaryPasswordHint": "Показывается только один раз и действует {days} дней. Передайте его сотруднику: после входа он задаст свой.",
       "copy": "Скопировать",
       "copied": "Скопировано",
       "passwordSaved": "Пароль сохранён",

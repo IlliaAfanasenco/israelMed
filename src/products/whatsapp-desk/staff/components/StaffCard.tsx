@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { Badge } from '@/ui/Badge';
 import { Button } from '@/ui/Button';
@@ -11,13 +11,15 @@ import { TemporaryPasswordDialog } from './TemporaryPasswordDialog';
 
 interface StaffCardProps {
   person: Awaited<ReturnType<typeof getManagedStaff>>[number];
+  isTemporaryPasswordExpired: boolean;
   isCurrentPerson: boolean;
   /** Given only to platform administrators, who may change the role and the clinic. */
   clinics?: { id: string; name: string }[];
 }
 
-export function StaffCard({ person, isCurrentPerson, clinics }: StaffCardProps) {
+export function StaffCard({ person, isTemporaryPasswordExpired, isCurrentPerson, clinics }: StaffCardProps) {
   const translate = useTranslations('admin.staff');
+  const format = useFormatter();
   const [position, setPosition] = useState<StaffPosition>({ role: person.role, clinicId: person.clinicId });
   const [error, setError] = useState<'lastPlatformAdministrator' | 'notFound' | 'invalidData' | null>(null);
   const [temporaryPassword, setTemporaryPassword] = useState<string | null>(null);
@@ -51,7 +53,15 @@ export function StaffCard({ person, isCurrentPerson, clinics }: StaffCardProps) 
         </bdi>
         <span className="flex flex-wrap gap-1.5 lg:ms-auto">
           {isCurrentPerson && <Badge tone="brand">{translate('you')}</Badge>}
-          {person.mustChangePassword && <Badge tone="warning">{translate('passwordNotChanged')}</Badge>}
+          {person.temporaryPasswordExpiresAt && (
+            <Badge tone="warning">
+              {isTemporaryPasswordExpired
+                ? translate('temporaryPasswordExpired')
+                : translate('temporaryPasswordUntil', {
+                    date: format.dateTime(person.temporaryPasswordExpiresAt, { dateStyle: 'medium' }),
+                  })}
+            </Badge>
+          )}
           <Badge tone={person.isActive ? 'success' : 'neutral'}>
             {translate(person.isActive ? 'active' : 'inactive')}
           </Badge>

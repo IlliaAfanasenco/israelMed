@@ -1,6 +1,6 @@
 import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, gt, lte } from 'drizzle-orm';
+import { and, eq, gt, isNull, lte, or } from 'drizzle-orm';
 import { database } from '@/core/database/client';
 import { staffAccounts, staffSessions } from '@/core/database/schema';
 import type { StaffMember } from './staff.types';
@@ -26,6 +26,7 @@ export async function createSession(accountId: string): Promise<string> {
 
 /** Reads the account again on every request, so a changed role works immediately. */
 export async function findStaffBySession(key: string): Promise<StaffMember | undefined> {
+  const now = new Date();
   const [staff] = await database
     .select({
       id: staffAccounts.id,
@@ -40,8 +41,10 @@ export async function findStaffBySession(key: string): Promise<StaffMember | und
     .where(
       and(
         eq(staffSessions.keyHash, hashKey(key)),
-        gt(staffSessions.expiresAt, new Date()),
+        gt(staffSessions.expiresAt, now),
         eq(staffAccounts.isActive, true),
+        // A session opened just before a temporary password expires must not outlive it
+        or(isNull(staffAccounts.temporaryPasswordExpiresAt), gt(staffAccounts.temporaryPasswordExpiresAt, now)),
       ),
     );
   return staff;

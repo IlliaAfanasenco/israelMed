@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/ui/Button';
 import { Dialog } from '@/ui/Dialog';
+import { TEMPORARY_PASSWORD_DAYS } from '../temporary-password-days';
 
 export function TemporaryPasswordDialog({ password, onClose }: { password: string; onClose: () => void }) {
   const translate = useTranslations('admin.staff');
@@ -31,7 +32,7 @@ export function TemporaryPasswordDialog({ password, onClose }: { password: strin
         </>
       }
     >
-      <p>{translate('temporaryPasswordHint')}</p>
+      <p>{translate('temporaryPasswordHint', { days: TEMPORARY_PASSWORD_DAYS })}</p>
       <code dir="ltr" className="mt-3 block rounded-lg bg-surface p-3 text-center text-lg font-bold select-all">
         {password}
       </code>

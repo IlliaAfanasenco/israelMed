@@ -11,7 +11,7 @@ import { emailSchema, findActiveAccount } from './staff-repository';
 import { endStaffSession, startStaffSession } from './staff-session';
 
 export interface SignInFailure {
-  error: 'wrongCredentials' | 'tooManyAttempts';
+  error: 'wrongCredentials' | 'tooManyAttempts' | 'temporaryPasswordExpired';
   /** Put back into the form, so only the password has to be typed again. */
   email: string;
 }
@@ -33,6 +33,10 @@ export async function signIn(_previousFailure: SignInFailure | null, formData: F
   if (!account || !isCorrect) return wrongCredentials;
 
   await attempt.forget();
+  // Only somebody who knows the password can see this answer
+  if (account.temporaryPasswordExpiresAt && account.temporaryPasswordExpiresAt <= new Date()) {
+    return { error: 'temporaryPasswordExpired', email: typedEmail };
+  }
   await startStaffSession(account.id);
   redirect({ href: '/admin', locale: await getLocale() });
   return null;
