@@ -3,6 +3,10 @@ import { environment } from '@/config/environment';
 import { applyDeliveryUpdate } from '@/products/whatsapp-desk/conversations/conversation-repository';
 import { handleIncomingMessage } from '@/products/whatsapp-desk/conversations/handle-incoming-message';
 import { findClinicIdByNumber } from '@/products/whatsapp-desk/messaging/number-repository';
+import {
+  deleteExpiredUnroutedMessages,
+  saveUnroutedMessage,
+} from '@/products/whatsapp-desk/webhook/unrouted-messages';
 import { parseWebhookPayload } from '@/products/whatsapp-desk/webhook/webhook-payload';
 import { areSecretsEqual, isWebhookSignatureValid } from '@/products/whatsapp-desk/webhook/webhook-signature';
 
@@ -31,14 +35,13 @@ export async function POST(request: NextRequest) {
   }
 
   const { incomingMessages, deliveryUpdates } = parseWebhookPayload(JSON.parse(rawBody));
-  let hasUnknownNumber = false;
   for (const message of incomingMessages) {
     const clinicId = message.phoneNumberId && (await findClinicIdByNumber(message.phoneNumberId));
     if (clinicId) await handleIncomingMessage(clinicId, message);
-    else hasUnknownNumber = true;
+    else await saveUnroutedMessage(message);
   }
   for (const update of deliveryUpdates) await applyDeliveryUpdate(update);
 
-  // Meta repeats the request after an error, so a message to a number without a clinic is not lost
-  return hasUnknownNumber ? new Response('Unknown number', { status: 503 }) : new Response('OK');
+  await deleteExpiredUnroutedMessages();
+  return new Response('OK');
 }

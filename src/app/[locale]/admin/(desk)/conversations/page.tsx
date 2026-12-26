@@ -14,7 +14,7 @@ export default async function ConversationsPage({ searchParams }: PageProps<'/[l
     <ConversationsLayout
       conversations={await getConversations(clinic.id, statusFilter)}
       statusFilter={statusFilter}
-      canSendTestMessages={!isWhatsAppConnected()}
+      canSendTestMessages={!(await isWhatsAppConnected(clinic.id))}
     />
   );
 }

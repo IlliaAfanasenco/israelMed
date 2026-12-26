@@ -13,8 +13,15 @@ import {
 } from './conversation-repository';
 import { detectLanguage } from './detect-language';
 
-/** The heart of the desk: stores a patient's message and answers it when a rule fits. */
-export async function handleIncomingMessage(clinicId: string, message: IncomingMessage): Promise<void> {
+/**
+ * The heart of the desk: stores a patient's message and answers it when a rule fits.
+ * With `answersAutomatically: false` the message only waits for an operator, it may be several days old.
+ */
+export async function handleIncomingMessage(
+  clinicId: string,
+  message: IncomingMessage,
+  { answersAutomatically = true } = {},
+): Promise<void> {
   const detectedLanguage = detectLanguage(message.text);
   const { conversation, isNew } = await findOrCreateConversation({
     clinicId,
@@ -29,7 +36,13 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
 
   const language = detectedLanguage ?? conversation.language;
   const wasClosed = conversation.status === 'closed';
-  const status = wasClosed ? 'automatic' : conversation.status;
+  const currentStatus = wasClosed ? 'automatic' : conversation.status;
+  const status = currentStatus === 'automatic' && !answersAutomatically ? 'waitingForOperator' : currentStatus;
+  const isLatestMessage = isNew || answersAutomatically || message.sentAt >= conversation.lastMessageAt;
+  const lastPatientMessageAt =
+    conversation.lastPatientMessageAt && conversation.lastPatientMessageAt > message.sentAt
+      ? conversation.lastPatientMessageAt
+      : message.sentAt;
 
   await updateConversation(conversation, {
     patientPhone: conversation.patientPhone ?? message.phoneNumber,
@@ -37,9 +50,8 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
     patientName: message.senderName ?? conversation.patientName,
     language,
     status,
-    lastMessageText: message.text,
-    lastMessageAt: message.sentAt,
-    lastPatientMessageAt: message.sentAt,
+    lastPatientMessageAt,
+    ...(isLatestMessage && { lastMessageText: message.text, lastMessageAt: message.sentAt }),
   });
   await increaseUnreadCount(conversation);
 
@@ -60,9 +72,16 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
     phoneNumber: conversation.patientPhone ?? message.phoneNumber,
     whatsappUserId: conversation.whatsappUserId ?? message.whatsappUserId,
   };
+  const messenger = await getWhatsAppMessenger(clinicId);
   for (const reply of replies) {
     const text = fillReplyPlaceholders(reply, language);
-    const sendResult = await getWhatsAppMessenger().sendText(recipient, text);
-    await saveOutgoingMessage({ conversation, author: 'assistant', text, sendResult });
+    const sendResult = await messenger.sendText(recipient, text);
+    await saveOutgoingMessage({
+      conversation,
+      author: 'assistant',
+      text,
+      phoneNumberId: messenger.phoneNumberId,
+      sendResult,
+    });
   }
 }

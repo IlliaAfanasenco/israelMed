@@ -394,10 +394,32 @@
       "deleteQuestion": "Delete the rule “{title}”?"
     },
     "connection": {
-      "connected": "WhatsApp is connected. Replies are really sent to patients.",
-      "simulated": "WhatsApp is not connected. Messages are only stored here, patients do not receive them.",
+      "description": "Every clinic has its own number. Until the token of a number is filled in, messages are only stored here and patients do not receive them.",
+      "numbers": "Clinic numbers",
+      "addNumber": "Add a number",
+      "clinic": "Clinic",
+      "displayPhone": "Phone number",
+      "phoneNumberId": "Phone number ID from Meta",
+      "accessTokenVariable": "Name of the variable with the token",
+      "tokenHint": "Enter only the name: WHATSAPP_ACCESS_TOKEN or WHATSAPP_ACCESS_TOKEN_NAME. The token itself is kept in the server settings.",
+      "connected": "Connected",
+      "simulated": "Simulation, no token",
+      "save": "Save",
+      "remove": "Unlink",
+      "changeQuestion": "Change the number? The clinic will be able to reply in its chats only after a new message from the patient.",
+      "removeQuestion": "Unlink the number? The conversations will stay, but new messages will go to the journal below.",
+      "results": {
+        "saved": "Saved",
+        "invalidData": "Check the fields.",
+        "numberTaken": "Another clinic already uses this number."
+      },
+      "unrouted": "Messages to unknown numbers",
+      "unroutedDescription": "Kept for 30 days, then deleted.",
+      "unroutedEmpty": "No such messages.",
+      "assignFirst": "Link this number to a clinic to move the messages.",
+      "moveMessages": "Move to {clinic}",
       "webhookUrl": "Webhook address for the Meta dashboard",
-      "settings": "Settings in .env.local",
+      "settings": "Settings shared by all numbers",
       "filled": "Filled in",
       "empty": "Empty"
     }

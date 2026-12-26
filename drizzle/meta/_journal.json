@@ -15,6 +15,13 @@
       "when": 1798295251791,
       "tag": "0001_clinics_and_staff",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798296636266,
+      "tag": "0002_clinic_numbers",
+      "breakpoints": true
     }
   ]
 }

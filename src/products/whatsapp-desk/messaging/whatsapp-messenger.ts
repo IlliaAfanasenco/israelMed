@@ -20,6 +20,8 @@ export type SendResult =
 
 /** Everything the desk needs from WhatsApp. Another provider only has to implement this interface. */
 export interface WhatsAppMessenger {
+  /** The number that sends the messages. Null when the clinic has none. */
+  phoneNumberId: string | null;
   /** Free-form text, allowed only within 24 hours after the patient's last message. */
   sendText(recipient: MessageRecipient, text: string): Promise<SendResult>;
   /** A template approved by Meta, allowed at any time. */

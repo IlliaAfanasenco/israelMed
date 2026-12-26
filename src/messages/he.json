@@ -394,10 +394,32 @@
       "deleteQuestion": "למחוק את הכלל ״{title}״?"
     },
     "connection": {
-      "connected": "WhatsApp מחובר. התשובות נשלחות למטופלים בפועל.",
-      "simulated": "WhatsApp אינו מחובר. ההודעות נשמרות כאן בלבד והמטופלים אינם מקבלים אותן.",
-      "webhookUrl": "כתובת webhook ללוח הבקרה של Meta",
-      "settings": "הגדרות בקובץ .env.local",
+      "description": "לכל מרפאה מספר משלה. כל עוד האסימון של המספר ריק, ההודעות רק נשמרות כאן והמטופלים לא מקבלים אותן.",
+      "numbers": "מספרי המרפאות",
+      "addNumber": "הוספת מספר",
+      "clinic": "מרפאה",
+      "displayPhone": "מספר טלפון",
+      "phoneNumberId": "Phone number ID מחשבון Meta",
+      "accessTokenVariable": "שם המשתנה עם האסימון",
+      "tokenHint": "רק השם: WHATSAPP_ACCESS_TOKEN או WHATSAPP_ACCESS_TOKEN_NAME. האסימון עצמו נשמר בהגדרות השרת.",
+      "connected": "מחובר",
+      "simulated": "הדמיה, אין אסימון",
+      "save": "שמירה",
+      "remove": "ניתוק",
+      "changeQuestion": "להחליף את המספר? המרפאה תוכל לענות בשיחות רק אחרי הודעה חדשה מהמטופל.",
+      "removeQuestion": "לנתק את המספר? השיחות יישמרו, והודעות חדשות יגיעו ליומן שלמטה.",
+      "results": {
+        "saved": "נשמר",
+        "invalidData": "בדקו את השדות.",
+        "numberTaken": "המספר כבר משויך למרפאה אחרת."
+      },
+      "unrouted": "הודעות למספרים לא מוכרים",
+      "unroutedDescription": "נשמרות 30 יום ואז נמחקות.",
+      "unroutedEmpty": "אין הודעות כאלה.",
+      "assignFirst": "שייכו את המספר למרפאה כדי להעביר את ההודעות.",
+      "moveMessages": "העברה אל {clinic}",
+      "webhookUrl": "כתובת webhook לחשבון Meta",
+      "settings": "הגדרות משותפות לכל המספרים",
       "filled": "מולא",
       "empty": "ריק"
     }

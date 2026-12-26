@@ -30,7 +30,7 @@ const addAppointment = (id: string, clinicId: string, phone: string, time: strin
 const oldTables = {
   appointments: 'select id, clinic_id, patient_phone, visit_time, status, created_at from appointments order by id',
   conversations: 'select id, patient_phone, whatsapp_user_id, patient_name, status from whatsapp_conversations order by id',
-  messages: 'select * from whatsapp_messages order by id',
+  messages: 'select id, conversation_id, whatsapp_message_id, author, text, delivery_status, created_at from whatsapp_messages order by id',
   rules: 'select id, title, keywords, reply_texts, priority from whatsapp_auto_reply_rules order by id',
 };
 const readOldTables = () => Promise.all(Object.values(oldTables).map(readRows));
@@ -95,7 +95,7 @@ describe('the migration to clinics in the database', () => {
   it('accepts only WhatsApp token variables as the token name', async () => {
     const addNumber = (clinicId: string, variable: string) =>
       client.execute({
-        sql: `insert into whatsapp_numbers values (?, ?, ?, '+972', ?, 1, 1)`,
+        sql: `insert into whatsapp_numbers values (?, ?, ?, '+972', ?, 1)`,
         args: [clinicId, clinicId, clinicId, variable],
       });
     await addNumber('olive-family-dental', 'WHATSAPP_ACCESS_TOKEN');

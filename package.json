@@ -19,6 +19,7 @@
     "admin:create": "tsx --conditions=react-server scripts/create-administrator.ts",
     "admin:unlock": "tsx --conditions=react-server scripts/unlock-sign-in.ts",
     "database:generate": "drizzle-kit generate",
+    "database:clean": "tsx --conditions=react-server scripts/clean-database.ts",
     "database:migrate": "tsx --conditions=react-server scripts/migrate-database.ts",
     "database:seed": "tsx --conditions=react-server scripts/seed-database.ts"
   },

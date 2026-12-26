@@ -8,6 +8,8 @@ import { defaultAutoReplyRules } from '@/products/whatsapp-desk/auto-replies/def
 import { handleIncomingMessage } from '@/products/whatsapp-desk/conversations/handle-incoming-message';
 import { isWhatsAppConnected } from '@/products/whatsapp-desk/messaging/get-whatsapp-messenger';
 
+const demoClinicId = 'palm-dental-center';
+
 /** Placeholder numbers. Remove the demo database before connecting real WhatsApp. */
 const demoMessages = [
   { phoneNumber: '972500000001', senderName: 'Noa (demo)', text: 'שלום, אפשר לקבוע תור לניקוי שיניים?' },
@@ -23,9 +25,9 @@ async function seedAutoReplies() {
 
 async function seedDemoConversations() {
   // Demo patients must never receive real messages
-  if (isWhatsAppConnected() || (await database.$count(conversations)) > 0) return;
+  if ((await isWhatsAppConnected(demoClinicId)) || (await database.$count(conversations)) > 0) return;
   for (const message of demoMessages) {
-    await handleIncomingMessage('palm-dental-center', {
+    await handleIncomingMessage(demoClinicId, {
       ...message,
       whatsappMessageId: `demo-${message.phoneNumber}`,
       whatsappUserId: null,
@@ -37,8 +39,8 @@ async function seedDemoConversations() {
 }
 
 async function seedDemoAppointment() {
-  if (isWhatsAppConnected() || (await database.$count(appointments)) > 0) return;
-  const clinic = await findPublishedClinic('palm-dental-center');
+  if ((await isWhatsAppConnected(demoClinicId)) || (await database.$count(appointments)) > 0) return;
+  const clinic = await findPublishedClinic(demoClinicId);
   const firstDay = clinic && getBookableDays(clinic.weeklyHours, [], new Date())[0];
   if (!firstDay) return;
 

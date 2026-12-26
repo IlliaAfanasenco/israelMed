@@ -166,6 +166,6 @@ test('the webhook accepts only signed requests', async ({ request }) => {
       headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': header },
     });
   expect((await send('sha256=wrong')).status()).toBe(401);
-  // The number belongs to no clinic: Meta must send the message again later
-  expect((await send(signature)).status()).toBe(503);
+  // The number belongs to no clinic: the message waits in the journal
+  expect((await send(signature)).status()).toBe(200);
 });

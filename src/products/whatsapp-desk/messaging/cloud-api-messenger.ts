@@ -51,6 +51,7 @@ export function createCloudApiMessenger(settings: CloudApiSettings): WhatsAppMes
   }
 
   return {
+    phoneNumberId: settings.phoneNumberId,
     sendText: (recipient, text) => send(recipient, { type: 'text', text: { body: text, preview_url: false } }),
     sendTemplate: (recipient, template) => send(recipient, buildTemplateContent(template)),
   };

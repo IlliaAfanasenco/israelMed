@@ -12,8 +12,6 @@ const environmentSchema = z.object({
   DATABASE_AUTH_TOKEN: optionalText,
   /** "true" only behind a proxy that adds the visitor's address to X-Forwarded-For itself. */
   TRUST_PROXY: z.stringbool().default(false),
-  WHATSAPP_ACCESS_TOKEN: optionalText,
-  WHATSAPP_PHONE_NUMBER_ID: optionalText,
   WHATSAPP_APP_SECRET: optionalText,
   WHATSAPP_WEBHOOK_VERIFY_TOKEN: optionalText,
   WHATSAPP_GRAPH_API_VERSION: z.string().regex(/^v\d+\.\d+$/).default('v26.0'),

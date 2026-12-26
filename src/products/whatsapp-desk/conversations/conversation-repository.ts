@@ -124,6 +124,7 @@ export async function findOrCreateConversation(
 export async function savePatientMessage(message: {
   conversationId: string;
   whatsappMessageId: string;
+  phoneNumberId: string | null;
   text: string;
   sentAt: Date;
 }): Promise<boolean> {
@@ -133,6 +134,7 @@ export async function savePatientMessage(message: {
       id: crypto.randomUUID(),
       conversationId: message.conversationId,
       whatsappMessageId: message.whatsappMessageId,
+      phoneNumberId: message.phoneNumberId,
       author: 'patient',
       text: message.text,
       deliveryStatus: 'received',
@@ -147,6 +149,8 @@ export async function saveOutgoingMessage(message: {
   conversation: ConversationReference;
   author: 'assistant' | 'operator';
   text: string;
+  /** The clinic number the message was sent from. */
+  phoneNumberId: string | null;
   sendResult: SendResult;
 }): Promise<void> {
   const now = new Date();
@@ -156,6 +160,7 @@ export async function saveOutgoingMessage(message: {
     id: crypto.randomUUID(),
     conversationId: message.conversation.id,
     whatsappMessageId: sendResult.status === 'sent' ? sendResult.whatsappMessageId : null,
+    phoneNumberId: message.phoneNumberId,
     author: message.author,
     text: message.text,
     deliveryStatus: sendResult.status,
@@ -201,6 +206,8 @@ export async function applyDeliveryUpdate(update: DeliveryUpdate): Promise<void>
     .where(
       and(
         eq(messages.whatsappMessageId, update.whatsappMessageId),
+        // An update for one number never changes the messages of another one
+        update.phoneNumberId ? eq(messages.phoneNumberId, update.phoneNumberId) : undefined,
         inArray(messages.deliveryStatus, allowedStatuses),
       ),
     );

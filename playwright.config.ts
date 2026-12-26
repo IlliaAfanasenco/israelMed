@@ -10,7 +10,6 @@ const testEnvironment = {
   DATABASE_URL: 'file:./data/browser-tests.db',
   WHATSAPP_ACCESS_TOKEN: '',
   WHATSAPP_APP_SECRET: 'browser-tests-app-secret',
-  WHATSAPP_PHONE_NUMBER_ID: '',
   WHATSAPP_WEBHOOK_VERIFY_TOKEN: 'browser-tests-token',
 };
 

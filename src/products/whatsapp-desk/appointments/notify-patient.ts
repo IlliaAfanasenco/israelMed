@@ -47,7 +47,8 @@ export async function notifyPatient(appointment: Appointment, kind: Notification
     name: appointment.patientName,
     language: locale,
   });
-  const sendResult = await getWhatsAppMessenger().sendTemplate(
+  const messenger = await getWhatsAppMessenger(appointment.clinicId);
+  const sendResult = await messenger.sendTemplate(
     { phoneNumber: appointment.patientPhone, whatsappUserId: conversation.whatsappUserId },
     {
       name: templateNames[kind],
@@ -61,6 +62,7 @@ export async function notifyPatient(appointment: Appointment, kind: Notification
     conversation,
     author: 'assistant',
     text: await renderNotificationText(locale, kind, details),
+    phoneNumberId: messenger.phoneNumberId,
     sendResult,
   });
   return sendResult;

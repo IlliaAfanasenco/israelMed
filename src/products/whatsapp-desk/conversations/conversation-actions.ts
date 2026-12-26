@@ -22,7 +22,8 @@ export async function sendOperatorReply(conversationId: string, text: string): P
   if (!parsedText.success || !conversation) return 'invalidText';
   if (!isReplyWindowOpen(conversation.lastPatientMessageAt, new Date())) return 'windowClosed';
 
-  const sendResult = await getWhatsAppMessenger().sendText(
+  const messenger = await getWhatsAppMessenger(clinic.id);
+  const sendResult = await messenger.sendText(
     { phoneNumber: conversation.patientPhone, whatsappUserId: conversation.whatsappUserId },
     parsedText.data,
   );
@@ -30,6 +31,7 @@ export async function sendOperatorReply(conversationId: string, text: string): P
     conversation,
     author: 'operator',
     text: parsedText.data,
+    phoneNumberId: messenger.phoneNumberId,
     sendResult,
   });
   await updateConversation(conversation, { status: 'withOperator' });
@@ -65,7 +67,7 @@ export async function sendTestMessage(input: {
   text: string;
 }): Promise<TestMessageError | null> {
   const { clinic } = await requireClinicAccess();
-  if (isWhatsAppConnected()) return 'whatsappConnected';
+  if (await isWhatsAppConnected(clinic.id)) return 'whatsappConnected';
 
   const phoneNumber = normalizePhoneNumber(input.phone);
   const parsedText = messageTextSchema.safeParse(input.text);

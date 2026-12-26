@@ -137,6 +137,8 @@ export const messages = sqliteTable(
       .references(() => conversations.id, { onDelete: 'cascade' }),
     /** Identifier given by WhatsApp. Unique, so a repeated webhook does not create a duplicate. */
     whatsappMessageId: text('whatsapp_message_id').unique(),
+    /** The clinic number that received or sent the message. Empty when the clinic had no number. */
+    phoneNumberId: text('phone_number_id'),
     author: text('author', { enum: messageAuthors }).notNull(),
     text: text('text').notNull(),
     deliveryStatus: text('delivery_status', { enum: deliveryStatuses }).notNull(),
@@ -181,7 +183,6 @@ export const whatsappNumbers = sqliteTable(
     phoneNumberId: text('phone_number_id').notNull().unique(),
     displayPhone: text('display_phone').notNull(),
     accessTokenVariable: text('access_token_variable').notNull().default('WHATSAPP_ACCESS_TOKEN'),
-    isEnabled: integer('is_enabled', { mode: 'boolean' }).notNull(),
     createdAt: createdAt(),
   },
   (table) => [

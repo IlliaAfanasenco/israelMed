@@ -61,6 +61,8 @@ export interface IncomingMessage {
 }
 
 export interface DeliveryUpdate {
+  /** The clinic number that sent the message. */
+  phoneNumberId: string | null;
   whatsappMessageId: string;
   status: 'sent' | 'delivered' | 'read' | 'failed';
   failureReason: string | null;
@@ -93,6 +95,7 @@ export function parseWebhookPayload(payload: unknown): WebhookEvents {
       const status = knownDeliveryStatuses.find((knownStatus) => knownStatus === update.status);
       if (status) {
         events.deliveryUpdates.push({
+          phoneNumberId: value.metadata?.phone_number_id ?? null,
           whatsappMessageId: update.id,
           status,
           failureReason: update.errors?.[0]?.title ?? null,

@@ -33,7 +33,7 @@ export default async function ConversationPage({
       conversations={conversations}
       statusFilter={statusFilter}
       selectedConversationId={conversation.id}
-      canSendTestMessages={!isWhatsAppConnected()}
+      canSendTestMessages={!(await isWhatsAppConnected(clinic.id))}
     >
       <ChatView
         conversation={conversation}
