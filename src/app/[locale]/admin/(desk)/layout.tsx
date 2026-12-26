@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { countAppointmentsByStatus } from '@/core/appointments/appointment-repository';
-import { requireAdministrator } from '@/products/whatsapp-desk/authentication/administrator-session';
+import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
 import { countConversationsByStatus } from '@/products/whatsapp-desk/conversations/conversation-repository';
 import { AutoRefresh } from '@/products/whatsapp-desk/layout/AutoRefresh';
 import { DeskSidebar } from '@/products/whatsapp-desk/layout/DeskSidebar';
 
 export default async function DeskLayout({ children }: { children: ReactNode }) {
-  await requireAdministrator();
+  await requireStaff();
   const [waitingConversationCount, newAppointmentCount] = await Promise.all([
     countConversationsByStatus('waitingForOperator'),
     countAppointmentsByStatus('new'),

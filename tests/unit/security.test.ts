@@ -1,21 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { normalizePhoneNumber } from '@/core/phone/phone-number';
-import { createSessionToken, isSessionTokenValid } from '@/products/whatsapp-desk/authentication/session-token';
 import { isWebhookSignatureValid } from '@/products/whatsapp-desk/webhook/webhook-signature';
-
-describe('administrator session', () => {
-  const now = new Date('2026-12-17T10:00:00Z');
-  const token = createSessionToken('secret', now);
-
-  it('accepts only an unexpired token signed with our secret', () => {
-    expect(isSessionTokenValid(token, 'secret', now)).toBe(true);
-    expect(isSessionTokenValid(token, 'another secret', now)).toBe(false);
-    expect(isSessionTokenValid(token, 'secret', new Date('2026-12-18T10:00:00Z'))).toBe(false);
-    expect(isSessionTokenValid(`9999999999999.${token.split('.')[1]}`, 'secret', now)).toBe(false);
-    expect(isSessionTokenValid(undefined, 'secret', now)).toBe(false);
-  });
-});
 
 describe('webhook signature', () => {
   it('detects a changed body and a missing header', () => {

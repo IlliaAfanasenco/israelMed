@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { normalizePhoneNumber } from '@/core/phone/phone-number';
-import { requireAdministrator } from '../authentication/administrator-session';
+import { requireStaff } from '../authentication/staff-session';
 import { getWhatsAppMessenger, isWhatsAppConnected } from '../messaging/get-whatsapp-messenger';
 import { findConversation, saveOutgoingMessage, updateConversation } from './conversation-repository';
 import { handleIncomingMessage } from './handle-incoming-message';
@@ -15,7 +15,7 @@ export type OperatorReplyError = 'invalidText' | 'windowClosed' | 'notDelivered'
 
 /** Returns null on success. The conversation is taken over by the operator. */
 export async function sendOperatorReply(conversationId: string, text: string): Promise<OperatorReplyError | null> {
-  await requireAdministrator();
+  await requireStaff();
 
   const parsedText = messageTextSchema.safeParse(text);
   const conversation = await findConversation(z.string().parse(conversationId));
@@ -43,13 +43,13 @@ export async function changeConversationStatus(
   conversationId: string,
   status: z.infer<typeof changeableStatusSchema>,
 ): Promise<void> {
-  await requireAdministrator();
+  await requireStaff();
   await updateConversation(z.string().parse(conversationId), { status: changeableStatusSchema.parse(status) });
   revalidatePath('/', 'layout');
 }
 
 export async function markConversationAsRead(conversationId: string): Promise<void> {
-  await requireAdministrator();
+  await requireStaff();
   await updateConversation(z.string().parse(conversationId), { unreadCount: 0 });
   revalidatePath('/', 'layout');
 }
@@ -62,7 +62,7 @@ export async function sendTestMessage(input: {
   name: string;
   text: string;
 }): Promise<TestMessageError | null> {
-  await requireAdministrator();
+  await requireStaff();
   if (isWhatsAppConnected()) return 'whatsappConnected';
 
   const phoneNumber = normalizePhoneNumber(input.phone);

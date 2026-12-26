@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { requireAdministrator } from '@/products/whatsapp-desk/authentication/administrator-session';
+import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
 import { ChatView } from '@/products/whatsapp-desk/conversations/components/ChatView';
 import { ConversationsLayout } from '@/products/whatsapp-desk/conversations/components/ConversationsLayout';
 import {
@@ -15,7 +15,7 @@ export default async function ConversationPage({
   params,
   searchParams,
 }: PageProps<'/[locale]/admin/conversations/[conversationId]'>) {
-  await requireAdministrator();
+  await requireStaff();
   const { conversationId } = await params;
   const statusFilter = parseConversationStatus((await searchParams).status);
   const [conversation, conversations, messages] = await Promise.all([

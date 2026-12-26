@@ -272,11 +272,12 @@
   "admin": {
     "signIn": {
       "description": "Sign in to answer patients and appointment requests.",
+      "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "notConfigured": "Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in .env.local, or run \"npm run setup\".",
+      "notConfigured": "No accounts yet. Create the first administrator in the terminal: npm run admin:create",
       "errors": {
-        "wrongPassword": "Wrong password.",
+        "wrongCredentials": "Wrong email or password.",
         "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
       }
     },

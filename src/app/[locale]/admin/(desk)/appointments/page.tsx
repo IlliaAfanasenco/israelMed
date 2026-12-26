@@ -3,12 +3,12 @@ import { getAppointmentsByStatus } from '@/core/appointments/appointment-reposit
 import { appointmentStatuses } from '@/core/appointments/appointment.types';
 import { getClinicsByIds } from '@/core/clinics/clinic-repository';
 import { AppointmentRequestCard } from '@/products/whatsapp-desk/appointments/components/AppointmentRequestCard';
-import { requireAdministrator } from '@/products/whatsapp-desk/authentication/administrator-session';
+import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
 import { DeskPage } from '@/products/whatsapp-desk/layout/DeskPage';
 import { FilterTabs } from '@/products/whatsapp-desk/layout/FilterTabs';
 
 export default async function AppointmentsPage({ searchParams }: PageProps<'/[locale]/admin/appointments'>) {
-  await requireAdministrator();
+  await requireStaff();
   const translate = await getTranslations();
   const requestedStatus = (await searchParams).status;
   const statusFilter = appointmentStatuses.find((status) => status === requestedStatus);

@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { countAppointmentsByStatus } from '@/core/appointments/appointment-repository';
-import { requireAdministrator } from '@/products/whatsapp-desk/authentication/administrator-session';
+import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
 import { ConversationList } from '@/products/whatsapp-desk/conversations/components/ConversationList';
 import {
   countConversationsByStatus,
@@ -10,7 +10,7 @@ import { DeskPage } from '@/products/whatsapp-desk/layout/DeskPage';
 import { StatTile } from '@/products/whatsapp-desk/overview/StatTile';
 
 export default async function OverviewPage() {
-  await requireAdministrator();
+  await requireStaff();
   const translate = await getTranslations('admin');
   const [waitingCount, operatorCount, automaticCount, newAppointmentCount, waitingConversations] = await Promise.all([
     countConversationsByStatus('waitingForOperator'),

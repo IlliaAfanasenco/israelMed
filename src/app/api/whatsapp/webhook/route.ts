@@ -1,11 +1,10 @@
 import type { NextRequest } from 'next/server';
 import { environment } from '@/config/environment';
-import { areSecretsEqual } from '@/products/whatsapp-desk/authentication/session-token';
 import { applyDeliveryUpdate } from '@/products/whatsapp-desk/conversations/conversation-repository';
 import { handleIncomingMessage } from '@/products/whatsapp-desk/conversations/handle-incoming-message';
 import { findClinicIdByNumber } from '@/products/whatsapp-desk/messaging/number-repository';
 import { parseWebhookPayload } from '@/products/whatsapp-desk/webhook/webhook-payload';
-import { isWebhookSignatureValid } from '@/products/whatsapp-desk/webhook/webhook-signature';
+import { areSecretsEqual, isWebhookSignatureValid } from '@/products/whatsapp-desk/webhook/webhook-signature';
 
 /** Meta calls this once, when the webhook address is saved in the App Dashboard. */
 export function GET(request: NextRequest) {

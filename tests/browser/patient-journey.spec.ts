@@ -39,7 +39,11 @@ test('a patient books a visit and the clinic confirms it', async ({ page }) => {
 
   await page.goto('/admin/appointments');
   await expect(page).toHaveURL(/sign-in/);
-  await page.getByLabel('Password').fill('browser-tests');
+  await page.getByLabel('Email').fill('admin@example.com');
+  await page.getByLabel('Password').fill('a wrong password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByText('Wrong email or password.')).toBeVisible();
+  await page.getByLabel('Password').fill('browser-tests-password');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: /Appointments/ }).click();
   await page.getByRole('article').filter({ hasText: 'Browser Test' }).getByRole('button', { name: 'Confirm' }).click();

@@ -272,11 +272,12 @@
   "admin": {
     "signIn": {
       "description": "היכנסו כדי לענות למטופלים ולטפל בבקשות.",
+      "email": "אימייל",
       "password": "סיסמה",
       "submit": "כניסה",
-      "notConfigured": "הגדירו ADMIN_PASSWORD ו-ADMIN_SESSION_SECRET בקובץ .env.local, או הריצו npm run setup.",
+      "notConfigured": "עדיין אין חשבונות. צרו את המנהל הראשון במסוף: npm run admin:create",
       "errors": {
-        "wrongPassword": "סיסמה שגויה.",
+        "wrongCredentials": "האימייל או הסיסמה שגויים.",
         "tooManyAttempts": "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות."
       }
     },

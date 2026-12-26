@@ -272,11 +272,12 @@
   "admin": {
     "signIn": {
       "description": "Войдите, чтобы отвечать пациентам и обрабатывать заявки.",
+      "email": "Email",
       "password": "Пароль",
       "submit": "Войти",
-      "notConfigured": "Заполните ADMIN_PASSWORD и ADMIN_SESSION_SECRET в .env.local или выполните «npm run setup».",
+      "notConfigured": "Учётных записей пока нет. Создайте первого администратора в терминале: npm run admin:create",
       "errors": {
-        "wrongPassword": "Неверный пароль.",
+        "wrongCredentials": "Неверный email или пароль.",
         "tooManyAttempts": "Слишком много попыток. Попробуйте через 15 минут."
       }
     },

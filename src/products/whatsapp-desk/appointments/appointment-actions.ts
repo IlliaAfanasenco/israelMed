@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { changeAppointmentStatus } from '@/core/appointments/appointment-repository';
-import { requireAdministrator } from '../authentication/administrator-session';
+import { requireStaff } from '../authentication/staff-session';
 import { notifyPatient } from './notify-patient';
 
 const decisionSchema = z.enum(['confirmed', 'declined']);
@@ -14,7 +14,7 @@ export async function answerAppointmentRequest(
   appointmentId: string,
   decision: z.infer<typeof decisionSchema>,
 ): Promise<DecisionResult> {
-  await requireAdministrator();
+  await requireStaff();
   const parsedDecision = decisionSchema.parse(decision);
 
   const appointment = await changeAppointmentStatus({

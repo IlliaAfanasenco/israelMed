@@ -1,20 +1,53 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
+import { and, eq, gt, inArray, lte } from 'drizzle-orm';
+import { database } from '@/core/database/client';
+import { signInAttempts } from '@/core/database/schema';
 
-const MAXIMUM_FAILED_ATTEMPTS = 10;
 const BLOCK_LENGTH_IN_MS = 15 * 60 * 1000;
+export const MAXIMUM_ATTEMPTS_PER_EMAIL = 10;
+/** Higher, because everybody in one clinic usually has the same address. */
+export const MAXIMUM_ATTEMPTS_PER_IP = 30;
 
-/**
- * Slows down password guessing. The counter is shared by all visitors and lives in the memory
- * of one server process. With several servers, move it to a shared store such as Redis.
- */
-let failedAttempts: number[] = [];
+const hashSubject = (kind: 'email' | 'ip', value: string) =>
+  createHash('sha256').update(`${kind}:${value}`).digest('hex');
 
-export function areSignInAttemptsExhausted(): boolean {
-  const blockStart = Date.now() - BLOCK_LENGTH_IN_MS;
-  failedAttempts = failedAttempts.filter((attemptTime) => attemptTime > blockStart);
-  return failedAttempts.length >= MAXIMUM_FAILED_ATTEMPTS;
+export interface SignInAttempt {
+  isAllowed: boolean;
+  /** Call it after a correct password: successful sign-ins do not count. */
+  forget: () => Promise<void>;
 }
 
-export function recordFailedSignIn(): void {
-  failedAttempts.push(Date.now());
+/**
+ * Counts an attempt before the password is checked, so many requests sent at once cannot pass the limit.
+ * Failures are counted separately for the email and for the IP address.
+ */
+export async function registerSignInAttempt(email: string, ipAddress: string): Promise<SignInAttempt> {
+  const now = new Date();
+  const blockStart = new Date(now.getTime() - BLOCK_LENGTH_IN_MS);
+  const limits = [
+    { subjectHash: hashSubject('email', email), maximum: MAXIMUM_ATTEMPTS_PER_EMAIL },
+    { subjectHash: hashSubject('ip', ipAddress), maximum: MAXIMUM_ATTEMPTS_PER_IP },
+  ];
+  const attempts = limits.map(({ subjectHash }) => ({ id: crypto.randomUUID(), subjectHash, createdAt: now }));
+  const forget = async () => {
+    const ids = attempts.map(({ id }) => id);
+    await database.delete(signInAttempts).where(inArray(signInAttempts.id, ids));
+  };
+
+  await database.delete(signInAttempts).where(lte(signInAttempts.createdAt, blockStart));
+  await database.insert(signInAttempts).values(attempts);
+
+  const counts = await Promise.all(
+    limits.map(({ subjectHash }) =>
+      database.$count(
+        signInAttempts,
+        and(eq(signInAttempts.subjectHash, subjectHash), gt(signInAttempts.createdAt, blockStart)),
+      ),
+    ),
+  );
+  const isAllowed = counts.every((count, index) => count <= limits[index]!.maximum);
+  // Otherwise every new try would make the block longer
+  if (!isAllowed) await forget();
+  return { isAllowed, forget };
 }

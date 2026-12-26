@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { requireAdministrator } from '../authentication/administrator-session';
+import { requireStaff } from '../authentication/staff-session';
 import { createAutoReplyRule, deleteAutoReplyRule, updateAutoReplyRule } from './auto-reply-repository';
 
 const replyTextSchema = z.string().trim().min(1).max(2000);
@@ -20,7 +20,7 @@ export async function saveAutoReplyRule(
   ruleId: string | null,
   fields: z.input<typeof ruleFieldsSchema>,
 ): Promise<boolean> {
-  await requireAdministrator();
+  await requireStaff();
   const parsedFields = ruleFieldsSchema.safeParse(fields);
   if (!parsedFields.success) return false;
 
@@ -31,7 +31,7 @@ export async function saveAutoReplyRule(
 }
 
 export async function removeAutoReplyRule(ruleId: string): Promise<void> {
-  await requireAdministrator();
+  await requireStaff();
   await deleteAutoReplyRule(z.string().parse(ruleId));
   revalidatePath('/', 'layout');
 }

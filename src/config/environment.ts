@@ -10,8 +10,6 @@ const environmentSchema = z.object({
   SITE_URL: z.url().default('http://localhost:3000'),
   DATABASE_URL: z.string().min(1).default('file:./data/israelmeds.db'),
   DATABASE_AUTH_TOKEN: optionalText,
-  ADMIN_PASSWORD: optionalText,
-  ADMIN_SESSION_SECRET: optionalText,
   WHATSAPP_ACCESS_TOKEN: optionalText,
   WHATSAPP_PHONE_NUMBER_ID: optionalText,
   WHATSAPP_APP_SECRET: optionalText,

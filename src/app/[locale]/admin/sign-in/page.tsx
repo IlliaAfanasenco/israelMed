@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import { brand } from '@/config/brand';
-import { isAdministratorConfigured } from '@/products/whatsapp-desk/authentication/administrator-session';
 import { SignInForm } from '@/products/whatsapp-desk/authentication/SignInForm';
+import { hasStaffAccounts } from '@/products/whatsapp-desk/authentication/staff-repository';
 import { LanguageSwitcher } from '@/ui/LanguageSwitcher';
 import { Notice } from '@/ui/Notice';
 import { ToothPinLogo } from '@/ui/ToothPinLogo';
 
-/** The settings are read when the server runs, not when the project is built. */
+/** The database is read when the server runs, not when the project is built. */
 export const dynamic = 'force-dynamic';
 
 export default async function SignInPage() {
@@ -21,7 +21,7 @@ export default async function SignInPage() {
           <LanguageSwitcher />
         </div>
         <p className="text-muted">{translate('description')}</p>
-        {isAdministratorConfigured() ? <SignInForm /> : <Notice tone="error">{translate('notConfigured')}</Notice>}
+        {(await hasStaffAccounts()) ? <SignInForm /> : <Notice tone="error">{translate('notConfigured')}</Notice>}
       </div>
     </main>
   );

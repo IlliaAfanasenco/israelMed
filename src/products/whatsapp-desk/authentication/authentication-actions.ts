@@ -1,29 +1,48 @@
 'use server';
 
 import { getLocale } from 'next-intl/server';
-import { environment } from '@/config/environment';
+import { headers } from 'next/headers';
 import { redirect } from '@/i18n/navigation';
-import { endAdministratorSession, startAdministratorSession } from './administrator-session';
-import { areSecretsEqual } from './session-token';
-import { areSignInAttemptsExhausted, recordFailedSignIn } from './sign-in-attempts';
+import { isPasswordCorrect, MAXIMUM_PASSWORD_LENGTH, pretendToCheckPassword } from './password-hash';
+import { registerSignInAttempt } from './sign-in-attempts';
+import { emailSchema, findActiveAccount } from './staff-repository';
+import { endStaffSession, startStaffSession } from './staff-session';
 
-export type SignInError = 'wrongPassword' | 'tooManyAttempts';
+export interface SignInFailure {
+  error: 'wrongCredentials' | 'tooManyAttempts';
+  /** Put back into the form, so only the password has to be typed again. */
+  email: string;
+}
 
-export async function signIn(_previousError: SignInError | null, formData: FormData): Promise<SignInError | null> {
-  if (areSignInAttemptsExhausted()) return 'tooManyAttempts';
+export async function signIn(_previousFailure: SignInFailure | null, formData: FormData): Promise<SignInFailure | null> {
+  const typedEmail = String(formData.get('email') ?? '').slice(0, 200);
+  const password = String(formData.get('password') ?? '').slice(0, MAXIMUM_PASSWORD_LENGTH);
+  const email = emailSchema.safeParse(typedEmail).data;
+  // The same answer for a wrong password, an unknown email and a switched-off account
+  const wrongCredentials: SignInFailure = { error: 'wrongCredentials', email: typedEmail };
 
-  const typedPassword = String(formData.get('password') ?? '');
-  if (!environment.ADMIN_PASSWORD || !areSecretsEqual(typedPassword, environment.ADMIN_PASSWORD)) {
-    recordFailedSignIn();
-    return 'wrongPassword';
-  }
+  const attempt = await registerSignInAttempt(email ?? typedEmail, await getIpAddress());
+  if (!attempt.isAllowed) return { error: 'tooManyAttempts', email: typedEmail };
 
-  await startAdministratorSession();
+  const account = email ? await findActiveAccount(email) : undefined;
+  const isCorrect = account
+    ? await isPasswordCorrect(password, account.passwordHash)
+    : await pretendToCheckPassword(password);
+  if (!account || !isCorrect) return wrongCredentials;
+
+  await attempt.forget();
+  await startStaffSession(account.id);
   redirect({ href: '/admin', locale: await getLocale() });
   return null;
 }
 
 export async function signOut(): Promise<void> {
-  await endAdministratorSession();
+  await endStaffSession();
   redirect({ href: '/admin/sign-in', locale: await getLocale() });
+}
+
+/** The last address in the list is added by our own proxy, the earlier ones can be invented by the visitor. */
+async function getIpAddress(): Promise<string> {
+  const forwardedFor = (await headers()).get('x-forwarded-for') ?? '';
+  return forwardedFor.split(',').at(-1)?.trim() || 'unknown';
 }
