@@ -14,9 +14,10 @@ import {
 import { detectLanguage } from './detect-language';
 
 /** The heart of the desk: stores a patient's message and answers it when a rule fits. */
-export async function handleIncomingMessage(message: IncomingMessage): Promise<void> {
+export async function handleIncomingMessage(clinicId: string, message: IncomingMessage): Promise<void> {
   const detectedLanguage = detectLanguage(message.text);
   const { conversation, isNew } = await findOrCreateConversation({
+    clinicId,
     phoneNumber: message.phoneNumber,
     whatsappUserId: message.whatsappUserId,
     name: message.senderName,

@@ -11,6 +11,7 @@ const LIST_LIMIT = 100;
 const THREAD_LIMIT = 300;
 
 interface PatientIdentity {
+  clinicId: string;
   phoneNumber: string | null;
   whatsappUserId: string | null;
   name: string | null;
@@ -40,15 +41,21 @@ export async function getMessages(conversationId: string): Promise<Message[]> {
   return latestMessages.reverse();
 }
 
-/** Looks a patient up by both identifiers, because WhatsApp may stop sending the phone number later. */
+/**
+ * Looks a patient up by both identifiers, because WhatsApp may stop sending the phone number later.
+ * Only inside one clinic: conversations of different clinics are never merged.
+ */
 async function findConversationByPatient(identity: PatientIdentity): Promise<Conversation | undefined> {
   const [conversation, duplicate] = await database
     .select()
     .from(conversations)
     .where(
-      or(
-        identity.whatsappUserId ? eq(conversations.whatsappUserId, identity.whatsappUserId) : undefined,
-        identity.phoneNumber ? eq(conversations.patientPhone, identity.phoneNumber) : undefined,
+      and(
+        eq(conversations.clinicId, identity.clinicId),
+        or(
+          identity.whatsappUserId ? eq(conversations.whatsappUserId, identity.whatsappUserId) : undefined,
+          identity.phoneNumber ? eq(conversations.patientPhone, identity.phoneNumber) : undefined,
+        ),
       ),
     )
     .orderBy(asc(conversations.createdAt))
@@ -82,6 +89,7 @@ export async function findOrCreateConversation(
     .insert(conversations)
     .values({
       id: crypto.randomUUID(),
+      clinicId: identity.clinicId,
       patientPhone: identity.phoneNumber,
       whatsappUserId: identity.whatsappUserId,
       patientName: identity.name ?? '',

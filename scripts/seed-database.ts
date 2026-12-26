@@ -25,10 +25,11 @@ async function seedDemoConversations() {
   // Demo patients must never receive real messages
   if (isWhatsAppConnected() || (await database.$count(conversations)) > 0) return;
   for (const message of demoMessages) {
-    await handleIncomingMessage({
+    await handleIncomingMessage('palm-dental-center', {
       ...message,
       whatsappMessageId: `demo-${message.phoneNumber}`,
       whatsappUserId: null,
+      phoneNumberId: null,
       sentAt: new Date(),
     });
   }

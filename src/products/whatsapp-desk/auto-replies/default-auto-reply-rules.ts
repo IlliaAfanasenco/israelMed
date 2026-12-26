@@ -1,7 +1,7 @@
-import type { AutoReplyRule } from '../conversations/conversation.types';
+import type { AutoReplyRuleContent } from '../conversations/conversation.types';
 
 /** Added to an empty database. Operators can edit all of them in the admin panel. */
-export const defaultAutoReplyRules: AutoReplyRule[] = [
+export const defaultAutoReplyRules: AutoReplyRuleContent[] = [
   {
     id: 'urgent',
     title: 'Срочная помощь',

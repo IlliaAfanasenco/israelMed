@@ -1,13 +1,5 @@
 import { migrate } from 'drizzle-orm/libsql/migrator';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
-
-// Each run gets its own empty database file. The line runs before the imports below
-vi.hoisted(() => {
-  const { mkdtempSync } = process.getBuiltinModule('node:fs');
-  const { tmpdir } = process.getBuiltinModule('node:os');
-  process.env.DATABASE_URL = `file:${mkdtempSync(`${tmpdir()}/israelmeds-`)}/test.db`;
-  process.env.WHATSAPP_ACCESS_TOKEN = '';
-});
+import { beforeAll, describe, expect, it } from 'vitest';
 
 const { database } = await import('@/core/database/client');
 const { autoReplyRules } = await import('@/core/database/schema');
@@ -26,8 +18,12 @@ function createPayload(message: object, contact: object) {
   return { object: 'whatsapp_business_account', entry: [{ id: '1', changes: [{ field: 'messages', value }] }] };
 }
 
-async function receive(payload: unknown) {
-  for (const message of parseWebhookPayload(payload, '1').incomingMessages) await handleIncomingMessage(message);
+const clinicId = 'palm-dental-center';
+
+async function receive(payload: unknown, receivingClinicId = clinicId) {
+  for (const message of parseWebhookPayload(payload).incomingMessages) {
+    await handleIncomingMessage(receivingClinicId, message);
+  }
 }
 
 beforeAll(async () => {
@@ -62,8 +58,8 @@ describe('incoming WhatsApp messages', () => {
   });
 
   it('merge two conversations of one person when both identifiers become known', async () => {
-    const onlyPhone = { phoneNumber: '972500000011', whatsappUserId: null, name: 'Lev', language: 'ru' } as const;
-    const onlyUserId = { phoneNumber: null, whatsappUserId: 'IL.11', name: 'Lev', language: 'ru' } as const;
+    const onlyPhone = { clinicId, phoneNumber: '972500000011', whatsappUserId: null, name: 'Lev', language: 'ru' } as const;
+    const onlyUserId = { clinicId, phoneNumber: null, whatsappUserId: 'IL.11', name: 'Lev', language: 'ru' } as const;
     await repository.findOrCreateConversation(onlyPhone);
     await repository.findOrCreateConversation(onlyUserId);
     await receive(
@@ -77,9 +73,20 @@ describe('incoming WhatsApp messages', () => {
     expect(matching[0]).toMatchObject({ patientPhone: '972500000011', whatsappUserId: 'IL.11' });
   });
 
-  it('ignore messages addressed to another business number', () => {
+  it('of one patient to two clinics stay in two separate conversations', async () => {
+    const contact = { wa_id: '972500000013', user_id: 'IL.13' };
+    const message = { from: '972500000013', from_user_id: 'IL.13', text: { body: 'Hello' } };
+    await receive(createPayload({ ...message, id: 'wamid.5' }, contact), 'cedar-dental-studio');
+    await receive(createPayload({ ...message, id: 'wamid.6' }, contact), 'olive-family-dental');
+    await receive(createPayload({ ...message, id: 'wamid.7' }, contact), 'olive-family-dental');
+
+    const matching = (await repository.getConversations()).filter(({ whatsappUserId }) => whatsappUserId === 'IL.13');
+    expect(matching.map((conversation) => conversation.clinicId).sort()).toEqual(['cedar-dental-studio', 'olive-family-dental']);
+  });
+
+  it('carry the identifier of the clinic number', () => {
     const payload = createPayload({ id: 'wamid.4', from: '972500000012' }, {});
-    expect(parseWebhookPayload(payload, 'another number').incomingMessages).toEqual([]);
+    expect(parseWebhookPayload(payload).incomingMessages[0]?.phoneNumberId).toBe('1');
   });
 });
 

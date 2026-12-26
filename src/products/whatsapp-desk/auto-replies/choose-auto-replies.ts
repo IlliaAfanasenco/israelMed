@@ -1,11 +1,11 @@
 import { getOpeningStatus } from '@/core/clinics/opening-hours';
 import type { Locale } from '@/i18n/routing';
-import type { AutoReplyRule } from '../conversations/conversation.types';
+import type { AutoReplyRuleContent } from '../conversations/conversation.types';
 import { deskWorkingHours } from './desk-working-hours';
 import { containsKeyword } from './contains-keyword';
 
 interface AutoReplyInput {
-  rules: AutoReplyRule[];
+  rules: AutoReplyRuleContent[];
   messageText: string;
   language: Locale;
   isFirstMessage: boolean;

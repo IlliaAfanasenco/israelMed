@@ -69,7 +69,8 @@ export async function sendTestMessage(input: {
   const parsedText = messageTextSchema.safeParse(input.text);
   if (!phoneNumber || !parsedText.success) return 'invalidData';
 
-  await handleIncomingMessage({
+  await handleIncomingMessage('palm-dental-center', {
+    phoneNumberId: null,
     whatsappMessageId: `test-${crypto.randomUUID()}`,
     phoneNumber,
     whatsappUserId: null,

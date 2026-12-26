@@ -51,6 +51,8 @@ type WebhookContact = z.infer<typeof contactSchema>;
 
 export interface IncomingMessage {
   whatsappMessageId: string;
+  /** The clinic number that received the message. */
+  phoneNumberId: string | null;
   phoneNumber: string | null;
   whatsappUserId: string | null;
   senderName: string | null;
@@ -75,17 +77,15 @@ const ignoredMessageTypes = new Set(['reaction', 'system', 'unsupported']);
 const knownDeliveryStatuses = ['sent', 'delivered', 'read', 'failed'] as const;
 
 /** Turns the nested WhatsApp payload into simple lists of messages and delivery updates. */
-export function parseWebhookPayload(payload: unknown, ownPhoneNumberId?: string): WebhookEvents {
+export function parseWebhookPayload(payload: unknown): WebhookEvents {
   const events: WebhookEvents = { incomingMessages: [], deliveryUpdates: [] };
 
   const changes = payloadSchema.parse(payload).entry.flatMap((entry) => entry.changes);
   for (const { field, value } of changes) {
     if (field !== 'messages') continue;
-    // One Meta app can serve several numbers: skip the ones that are not ours
-    if (ownPhoneNumberId && value.metadata && value.metadata.phone_number_id !== ownPhoneNumberId) continue;
 
     for (const message of value.messages ?? []) {
-      const incomingMessage = toIncomingMessage(message, value.contacts ?? []);
+      const incomingMessage = toIncomingMessage(message, value.contacts ?? [], value.metadata?.phone_number_id);
       if (incomingMessage) events.incomingMessages.push(incomingMessage);
     }
 
@@ -104,7 +104,11 @@ export function parseWebhookPayload(payload: unknown, ownPhoneNumberId?: string)
   return events;
 }
 
-function toIncomingMessage(message: WebhookMessage, contacts: WebhookContact[]): IncomingMessage | null {
+function toIncomingMessage(
+  message: WebhookMessage,
+  contacts: WebhookContact[],
+  phoneNumberId: string | undefined,
+): IncomingMessage | null {
   if (ignoredMessageTypes.has(message.type) || (!message.from && !message.from_user_id)) return null;
 
   const contact = contacts.find(
@@ -114,6 +118,7 @@ function toIncomingMessage(message: WebhookMessage, contacts: WebhookContact[]):
 
   return {
     whatsappMessageId: message.id,
+    phoneNumberId: phoneNumberId ?? null,
     phoneNumber: message.from ?? null,
     whatsappUserId: message.from_user_id ?? contact?.user_id ?? null,
     senderName: contact?.profile?.name ?? null,

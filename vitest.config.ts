@@ -10,6 +10,7 @@ export default defineConfig({
     },
   },
   test: {
+    setupFiles: ['tests/unit/setup-database.ts'],
     include: ['tests/unit/**/*.test.ts'],
     server: { deps: { inline: ['next-intl'] } },
   },

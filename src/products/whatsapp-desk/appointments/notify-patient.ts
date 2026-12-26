@@ -41,6 +41,7 @@ export async function notifyPatient(appointment: Appointment, kind: Notification
   };
 
   const { conversation } = await findOrCreateConversation({
+    clinicId: appointment.clinicId,
     phoneNumber: appointment.patientPhone,
     whatsappUserId: null,
     name: appointment.patientName,
