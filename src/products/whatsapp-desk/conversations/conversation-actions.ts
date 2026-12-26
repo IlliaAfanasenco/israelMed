@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { normalizePhoneNumber } from '@/core/phone/phone-number';
-import { requireStaff } from '../authentication/staff-session';
+import { requireClinicAccess } from '../authentication/clinic-access';
 import { getWhatsAppMessenger, isWhatsAppConnected } from '../messaging/get-whatsapp-messenger';
 import { findConversation, saveOutgoingMessage, updateConversation } from './conversation-repository';
 import { handleIncomingMessage } from './handle-incoming-message';
@@ -15,10 +15,10 @@ export type OperatorReplyError = 'invalidText' | 'windowClosed' | 'notDelivered'
 
 /** Returns null on success. The conversation is taken over by the operator. */
 export async function sendOperatorReply(conversationId: string, text: string): Promise<OperatorReplyError | null> {
-  await requireStaff();
+  const { clinic } = await requireClinicAccess();
 
   const parsedText = messageTextSchema.safeParse(text);
-  const conversation = await findConversation(z.string().parse(conversationId));
+  const conversation = await findConversation({ id: z.string().parse(conversationId), clinicId: clinic.id });
   if (!parsedText.success || !conversation) return 'invalidText';
   if (!isReplyWindowOpen(conversation.lastPatientMessageAt, new Date())) return 'windowClosed';
 
@@ -27,12 +27,12 @@ export async function sendOperatorReply(conversationId: string, text: string): P
     parsedText.data,
   );
   await saveOutgoingMessage({
-    conversationId: conversation.id,
+    conversation,
     author: 'operator',
     text: parsedText.data,
     sendResult,
   });
-  await updateConversation(conversation.id, { status: 'withOperator' });
+  await updateConversation(conversation, { status: 'withOperator' });
   revalidatePath('/', 'layout');
   return sendResult.status === 'failed' ? 'notDelivered' : null;
 }
@@ -43,14 +43,16 @@ export async function changeConversationStatus(
   conversationId: string,
   status: z.infer<typeof changeableStatusSchema>,
 ): Promise<void> {
-  await requireStaff();
-  await updateConversation(z.string().parse(conversationId), { status: changeableStatusSchema.parse(status) });
+  const { clinic } = await requireClinicAccess();
+  const reference = { id: z.string().parse(conversationId), clinicId: clinic.id };
+  await updateConversation(reference, { status: changeableStatusSchema.parse(status) });
   revalidatePath('/', 'layout');
 }
 
 export async function markConversationAsRead(conversationId: string): Promise<void> {
-  await requireStaff();
-  await updateConversation(z.string().parse(conversationId), { unreadCount: 0 });
+  const { clinic } = await requireClinicAccess();
+  const reference = { id: z.string().parse(conversationId), clinicId: clinic.id };
+  await updateConversation(reference, { unreadCount: 0 });
   revalidatePath('/', 'layout');
 }
 
@@ -62,14 +64,14 @@ export async function sendTestMessage(input: {
   name: string;
   text: string;
 }): Promise<TestMessageError | null> {
-  await requireStaff();
+  const { clinic } = await requireClinicAccess();
   if (isWhatsAppConnected()) return 'whatsappConnected';
 
   const phoneNumber = normalizePhoneNumber(input.phone);
   const parsedText = messageTextSchema.safeParse(input.text);
   if (!phoneNumber || !parsedText.success) return 'invalidData';
 
-  await handleIncomingMessage('palm-dental-center', {
+  await handleIncomingMessage(clinic.id, {
     phoneNumberId: null,
     whatsappMessageId: `test-${crypto.randomUUID()}`,
     phoneNumber,

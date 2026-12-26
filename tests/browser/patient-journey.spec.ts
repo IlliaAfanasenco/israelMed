@@ -45,6 +45,7 @@ test('a patient books a visit and the clinic confirms it', async ({ page }) => {
   await expect(page.getByText('Wrong email or password.')).toBeVisible();
   await page.getByLabel('Password').fill('browser-tests-password');
   await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: /Palm Dental Center/ }).click();
   await page.getByRole('link', { name: /Appointments/ }).click();
   await page.getByRole('article').filter({ hasText: 'Browser Test' }).getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('Done. The message is in Conversations.')).toBeVisible();

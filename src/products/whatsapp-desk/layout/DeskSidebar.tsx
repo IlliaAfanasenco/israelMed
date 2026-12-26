@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { Bot, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
+import { Bot, Building2, CalendarDays, LayoutDashboard, LogOut, MessagesSquare, PlugZap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { brand } from '@/config/brand';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -10,25 +10,39 @@ import { ToothPinLogo } from '@/ui/ToothPinLogo';
 import { signOut } from '../authentication/authentication-actions';
 
 const navigationItems = [
-  { href: '/admin', labelKey: 'overview', Icon: LayoutDashboard },
-  { href: '/admin/conversations', labelKey: 'conversations', Icon: MessagesSquare },
-  { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays },
-  { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot },
-  { href: '/admin/connection', labelKey: 'connection', Icon: PlugZap },
+  { href: '/admin', labelKey: 'overview', Icon: LayoutDashboard, scope: 'clinic' },
+  { href: '/admin/conversations', labelKey: 'conversations', Icon: MessagesSquare, scope: 'clinic' },
+  { href: '/admin/appointments', labelKey: 'appointments', Icon: CalendarDays, scope: 'clinic' },
+  { href: '/admin/clinics', labelKey: 'clinics', Icon: Building2, scope: 'platform' },
+  { href: '/admin/auto-replies', labelKey: 'autoReplies', Icon: Bot, scope: 'platform' },
+  { href: '/admin/connection', labelKey: 'connection', Icon: PlugZap, scope: 'platform' },
 ] as const;
 
 interface DeskSidebarProps {
+  /** Missing until a platform administrator chooses a clinic. */
+  clinicName: string | undefined;
+  isPlatformAdministrator: boolean;
   waitingConversationCount: number;
   newAppointmentCount: number;
 }
 
-export function DeskSidebar({ waitingConversationCount, newAppointmentCount }: DeskSidebarProps) {
+export function DeskSidebar({
+  clinicName,
+  isPlatformAdministrator,
+  waitingConversationCount,
+  newAppointmentCount,
+}: DeskSidebarProps) {
   const translate = useTranslations('admin.navigation');
   const pathname = usePathname();
   const counters: Partial<Record<(typeof navigationItems)[number]['labelKey'], number>> = {
     conversations: waitingConversationCount,
     appointments: newAppointmentCount,
   };
+
+  // Only hides the links: the pages check the rights themselves
+  const visibleItems = navigationItems.filter(({ scope }) =>
+    scope === 'clinic' ? clinicName !== undefined : isPlatformAdministrator,
+  );
 
   return (
     <aside className="flex shrink-0 flex-col border-line bg-surface max-lg:border-b lg:w-58 lg:border-e">
@@ -40,9 +54,14 @@ export function DeskSidebar({ waitingConversationCount, newAppointmentCount }: D
           <SignOutButton label={translate('signOut')} isIconOnly />
         </div>
       </div>
+      {clinicName && (
+        <p className="truncate px-4 pb-2 font-semibold text-muted">
+          <bdi>{clinicName}</bdi>
+        </p>
+      )}
       <nav aria-label={translate('label')} className="flex-1 max-lg:overflow-x-auto">
         <ul className="flex gap-0.5 px-2 max-lg:pb-2 lg:flex-col">
-          {navigationItems.map(({ href, labelKey, Icon }) => {
+          {visibleItems.map(({ href, labelKey, Icon }) => {
             const isCurrent = href === '/admin' ? pathname === href : pathname.startsWith(href);
             const counter = counters[labelKey] ?? 0;
             return (

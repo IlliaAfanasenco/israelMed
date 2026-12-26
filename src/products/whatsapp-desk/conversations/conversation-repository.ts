@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, asc, desc, eq, inArray, ne, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, getTableColumns, inArray, ne, or, sql } from 'drizzle-orm';
 import { database } from '@/core/database/client';
 import { conversations, messages } from '@/core/database/schema';
 import type { Locale } from '@/i18n/routing';
@@ -10,6 +10,12 @@ import type { Conversation, ConversationStatus, DeliveryStatus, Message } from '
 const LIST_LIMIT = 100;
 const THREAD_LIMIT = 300;
 
+/** Says which conversation to change. The clinic is a part of every query, so a foreign id finds nothing. */
+type ConversationReference = Pick<Conversation, 'id' | 'clinicId'>;
+
+const isConversation = ({ id, clinicId }: ConversationReference) =>
+  and(eq(conversations.id, id), eq(conversations.clinicId, clinicId));
+
 interface PatientIdentity {
   clinicId: string;
   phoneNumber: string | null;
@@ -18,25 +24,31 @@ interface PatientIdentity {
   language: Locale | null;
 }
 
-export async function getConversations(status?: ConversationStatus): Promise<Conversation[]> {
+export async function getConversations(clinicId: string, status?: ConversationStatus): Promise<Conversation[]> {
   return database
     .select()
     .from(conversations)
-    .where(status ? eq(conversations.status, status) : ne(conversations.status, 'closed'))
+    .where(
+      and(
+        eq(conversations.clinicId, clinicId),
+        status ? eq(conversations.status, status) : ne(conversations.status, 'closed'),
+      ),
+    )
     .orderBy(desc(conversations.lastMessageAt))
     .limit(LIST_LIMIT);
 }
 
-export async function findConversation(conversationId: string): Promise<Conversation | undefined> {
-  return database.query.conversations.findFirst({ where: eq(conversations.id, conversationId) });
+export async function findConversation(reference: ConversationReference): Promise<Conversation | undefined> {
+  return database.query.conversations.findFirst({ where: isConversation(reference) });
 }
 
-export async function getMessages(conversationId: string): Promise<Message[]> {
+export async function getMessages(reference: ConversationReference): Promise<Message[]> {
   const latestMessages = await database
-    .select()
+    .select(getTableColumns(messages))
     .from(messages)
-    .where(eq(messages.conversationId, conversationId))
-    .orderBy(desc(messages.createdAt), desc(sql`rowid`))
+    .innerJoin(conversations, eq(conversations.id, messages.conversationId))
+    .where(isConversation(reference))
+    .orderBy(desc(messages.createdAt), desc(sql`${messages}.rowid`))
     .limit(THREAD_LIMIT);
   return latestMessages.reverse();
 }
@@ -62,17 +74,17 @@ async function findConversationByPatient(identity: PatientIdentity): Promise<Con
     .limit(2);
 
   // One conversation knew only the phone number, the other only the user ID: it is the same person
-  if (conversation && duplicate) await mergeConversations(conversation.id, duplicate.id);
+  if (conversation && duplicate) await mergeConversations(conversation, duplicate);
   return conversation;
 }
 
-async function mergeConversations(targetId: string, duplicateId: string): Promise<void> {
+async function mergeConversations(target: Conversation, duplicate: Conversation): Promise<void> {
   await database.transaction(async (transaction) => {
     await transaction
       .update(messages)
-      .set({ conversationId: targetId })
-      .where(eq(messages.conversationId, duplicateId));
-    await transaction.delete(conversations).where(eq(conversations.id, duplicateId));
+      .set({ conversationId: target.id })
+      .where(eq(messages.conversationId, duplicate.id));
+    await transaction.delete(conversations).where(isConversation(duplicate));
   });
 }
 
@@ -132,7 +144,7 @@ export async function savePatientMessage(message: {
 }
 
 export async function saveOutgoingMessage(message: {
-  conversationId: string;
+  conversation: ConversationReference;
   author: 'assistant' | 'operator';
   text: string;
   sendResult: SendResult;
@@ -142,7 +154,7 @@ export async function saveOutgoingMessage(message: {
 
   await database.insert(messages).values({
     id: crypto.randomUUID(),
-    conversationId: message.conversationId,
+    conversationId: message.conversation.id,
     whatsappMessageId: sendResult.status === 'sent' ? sendResult.whatsappMessageId : null,
     author: message.author,
     text: message.text,
@@ -150,25 +162,25 @@ export async function saveOutgoingMessage(message: {
     failureReason: sendResult.status === 'failed' ? sendResult.reason : null,
     createdAt: now,
   });
-  await updateConversation(message.conversationId, { lastMessageText: message.text, lastMessageAt: now });
+  await updateConversation(message.conversation, { lastMessageText: message.text, lastMessageAt: now });
 }
 
 export async function updateConversation(
-  conversationId: string,
-  changes: Partial<Omit<Conversation, 'id' | 'createdAt'>>,
+  reference: ConversationReference,
+  changes: Partial<Omit<Conversation, 'id' | 'clinicId' | 'createdAt'>>,
 ): Promise<void> {
-  await database.update(conversations).set(changes).where(eq(conversations.id, conversationId));
+  await database.update(conversations).set(changes).where(isConversation(reference));
 }
 
-export async function increaseUnreadCount(conversationId: string): Promise<void> {
+export async function increaseUnreadCount(reference: ConversationReference): Promise<void> {
   await database
     .update(conversations)
     .set({ unreadCount: sql`${conversations.unreadCount} + 1` })
-    .where(eq(conversations.id, conversationId));
+    .where(isConversation(reference));
 }
 
-export async function countConversationsByStatus(status: ConversationStatus): Promise<number> {
-  return database.$count(conversations, eq(conversations.status, status));
+export async function countConversationsByStatus(clinicId: string, status: ConversationStatus): Promise<number> {
+  return database.$count(conversations, and(eq(conversations.clinicId, clinicId), eq(conversations.status, status)));
 }
 
 /** Updates can arrive out of order, so a "delivered" must not overwrite a "read". */

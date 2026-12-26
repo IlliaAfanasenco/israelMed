@@ -286,9 +286,15 @@
       "overview": "סקירה",
       "conversations": "שיחות",
       "appointments": "בקשות לתור",
+      "clinics": "מרפאות",
       "autoReplies": "מענה אוטומטי",
       "connection": "חיבור WhatsApp",
       "signOut": "יציאה"
+    },
+    "clinics": {
+      "description": "בחרו את המרפאה שאת הבקשות והשיחות שלה תרצו לפתוח. כל צפייה בשיחות נרשמת ביומן.",
+      "chosen": "פתוחה כעת",
+      "unpublished": "לא מפורסמת"
     },
     "overview": {
       "newAppointments": "בקשות חדשות לתור",

@@ -58,7 +58,7 @@ export async function notifyPatient(appointment: Appointment, kind: Notification
   );
 
   await saveOutgoingMessage({
-    conversationId: conversation.id,
+    conversation,
     author: 'assistant',
     text: await renderNotificationText(locale, kind, details),
     sendResult,

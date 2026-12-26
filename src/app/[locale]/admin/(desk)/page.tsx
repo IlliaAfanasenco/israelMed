@@ -1,23 +1,25 @@
 import { getTranslations } from 'next-intl/server';
 import { countAppointmentsByStatus } from '@/core/appointments/appointment-repository';
-import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
+import { requireClinicAccess } from '@/products/whatsapp-desk/authentication/clinic-access';
 import { ConversationList } from '@/products/whatsapp-desk/conversations/components/ConversationList';
 import {
   countConversationsByStatus,
   getConversations,
 } from '@/products/whatsapp-desk/conversations/conversation-repository';
+import { recordConversationView } from '@/products/whatsapp-desk/conversations/conversation-view-journal';
 import { DeskPage } from '@/products/whatsapp-desk/layout/DeskPage';
 import { StatTile } from '@/products/whatsapp-desk/overview/StatTile';
 
 export default async function OverviewPage() {
-  await requireStaff();
+  const { staff, clinic } = await requireClinicAccess();
+  await recordConversationView(staff, clinic.id, null);
   const translate = await getTranslations('admin');
   const [waitingCount, operatorCount, automaticCount, newAppointmentCount, waitingConversations] = await Promise.all([
-    countConversationsByStatus('waitingForOperator'),
-    countConversationsByStatus('withOperator'),
-    countConversationsByStatus('automatic'),
-    countAppointmentsByStatus('new'),
-    getConversations('waitingForOperator'),
+    countConversationsByStatus(clinic.id, 'waitingForOperator'),
+    countConversationsByStatus(clinic.id, 'withOperator'),
+    countConversationsByStatus(clinic.id, 'automatic'),
+    countAppointmentsByStatus(clinic.id, 'new'),
+    getConversations(clinic.id, 'waitingForOperator'),
   ]);
 
   return (

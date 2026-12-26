@@ -31,7 +31,7 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
   const wasClosed = conversation.status === 'closed';
   const status = wasClosed ? 'automatic' : conversation.status;
 
-  await updateConversation(conversation.id, {
+  await updateConversation(conversation, {
     patientPhone: conversation.patientPhone ?? message.phoneNumber,
     whatsappUserId: conversation.whatsappUserId ?? message.whatsappUserId,
     patientName: message.senderName ?? conversation.patientName,
@@ -41,7 +41,7 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
     lastMessageAt: message.sentAt,
     lastPatientMessageAt: message.sentAt,
   });
-  await increaseUnreadCount(conversation.id);
+  await increaseUnreadCount(conversation);
 
   // An operator is already responsible for this conversation
   if (status !== 'automatic') return;
@@ -54,7 +54,7 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
     moment: new Date(),
   });
 
-  if (callsOperator) await updateConversation(conversation.id, { status: 'waitingForOperator' });
+  if (callsOperator) await updateConversation(conversation, { status: 'waitingForOperator' });
 
   const recipient = {
     phoneNumber: conversation.patientPhone ?? message.phoneNumber,
@@ -63,6 +63,6 @@ export async function handleIncomingMessage(clinicId: string, message: IncomingM
   for (const reply of replies) {
     const text = fillReplyPlaceholders(reply, language);
     const sendResult = await getWhatsAppMessenger().sendText(recipient, text);
-    await saveOutgoingMessage({ conversationId: conversation.id, author: 'assistant', text, sendResult });
+    await saveOutgoingMessage({ conversation, author: 'assistant', text, sendResult });
   }
 }

@@ -86,7 +86,7 @@ export async function cancelAppointment(appointmentId: string): Promise<void> {
     appointmentId: z.uuid().parse(appointmentId),
     allowedFrom: ['new', 'confirmed'],
     newStatus: 'cancelled',
-    patientSessionId,
+    owner: { patientSessionId },
   });
   revalidatePath('/', 'layout');
 }

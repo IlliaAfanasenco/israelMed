@@ -40,21 +40,21 @@ describe('incoming WhatsApp messages', () => {
     await receive(payload);
     await receive(payload);
 
-    const [conversation] = await repository.getConversations();
+    const [conversation] = await repository.getConversations(clinicId);
     expect(conversation).toMatchObject({ patientName: 'Dana', language: 'en', status: 'waitingForOperator', unreadCount: 1 });
-    const messages = await repository.getMessages(conversation!.id);
+    const messages = await repository.getMessages(conversation!);
     expect(messages.filter((message) => message.author === 'patient')).toHaveLength(1);
     expect(messages.some((message) => message.deliveryStatus === 'simulated')).toBe(true);
   });
 
   it('join the same conversation when the phone number is hidden, and get no auto-reply after the hand-over', async () => {
-    const [before] = await repository.getConversations();
-    const messageCount = (await repository.getMessages(before!.id)).length;
+    const [before] = await repository.getConversations(clinicId);
+    const messageCount = (await repository.getMessages(before!)).length;
     await receive(
       createPayload({ id: 'wamid.2', from_user_id: 'IL.10', text: { body: 'Haifa' } }, { user_id: 'IL.10' }),
     );
-    expect(await repository.getConversations()).toHaveLength(1);
-    expect(await repository.getMessages(before!.id)).toHaveLength(messageCount + 1);
+    expect(await repository.getConversations(clinicId)).toHaveLength(1);
+    expect(await repository.getMessages(before!)).toHaveLength(messageCount + 1);
   });
 
   it('merge two conversations of one person when both identifiers become known', async () => {
@@ -68,7 +68,7 @@ describe('incoming WhatsApp messages', () => {
         { wa_id: '972500000011', user_id: 'IL.11' },
       ),
     );
-    const matching = (await repository.getConversations()).filter(({ patientName }) => patientName === 'Lev');
+    const matching = (await repository.getConversations(clinicId)).filter(({ patientName }) => patientName === 'Lev');
     expect(matching).toHaveLength(1);
     expect(matching[0]).toMatchObject({ patientPhone: '972500000011', whatsappUserId: 'IL.11' });
   });
@@ -80,8 +80,12 @@ describe('incoming WhatsApp messages', () => {
     await receive(createPayload({ ...message, id: 'wamid.6' }, contact), 'olive-family-dental');
     await receive(createPayload({ ...message, id: 'wamid.7' }, contact), 'olive-family-dental');
 
-    const matching = (await repository.getConversations()).filter(({ whatsappUserId }) => whatsappUserId === 'IL.13');
-    expect(matching.map((conversation) => conversation.clinicId).sort()).toEqual(['cedar-dental-studio', 'olive-family-dental']);
+    for (const [receivingClinicId, messageCount] of [['cedar-dental-studio', 1], ['olive-family-dental', 2]] as const) {
+      const [conversation, ...others] = await repository.getConversations(receivingClinicId);
+      const messages = await repository.getMessages(conversation!);
+      expect(others).toEqual([]);
+      expect(messages.filter(({ author }) => author === 'patient')).toHaveLength(messageCount);
+    }
   });
 
   it('carry the identifier of the clinic number', () => {

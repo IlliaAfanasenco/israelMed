@@ -286,9 +286,15 @@
       "overview": "Overview",
       "conversations": "Conversations",
       "appointments": "Appointments",
+      "clinics": "Clinics",
       "autoReplies": "Auto-replies",
       "connection": "WhatsApp connection",
       "signOut": "Sign out"
+    },
+    "clinics": {
+      "description": "Choose the clinic whose requests and conversations you want to open. Every look at the conversations is written to the journal.",
+      "chosen": "Open now",
+      "unpublished": "Unpublished"
     },
     "overview": {
       "newAppointments": "New appointment requests",

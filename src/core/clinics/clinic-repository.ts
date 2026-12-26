@@ -35,6 +35,20 @@ export async function findPublishedClinic(clinicId: string): Promise<Clinic | un
   return row && toClinic(row);
 }
 
+/** Every clinic, for the platform administrator's list. */
+export async function getClinicsForPlatform() {
+  return database
+    .select({
+      id: clinics.id,
+      name: clinics.name,
+      cityId: clinics.cityId,
+      isDemo: clinics.isDemo,
+      isPublished: clinics.isPublished,
+    })
+    .from(clinics)
+    .orderBy(asc(clinics.sortOrder));
+}
+
 /** Also finds unpublished clinics: for the staff, and for visits that are already booked. */
 export async function getClinicsByIds(clinicIds: string[]): Promise<Clinic[]> {
   if (clinicIds.length === 0) return [];

@@ -1,11 +1,11 @@
 import { getTranslations } from 'next-intl/server';
-import { requireStaff } from '@/products/whatsapp-desk/authentication/staff-session';
+import { requirePlatformAdministrator } from '@/products/whatsapp-desk/authentication/clinic-access';
 import { getConnectionStatus } from '@/products/whatsapp-desk/connection/connection-status';
 import { DeskPage } from '@/products/whatsapp-desk/layout/DeskPage';
 import { Badge } from '@/ui/Badge';
 
 export default async function ConnectionPage() {
-  await requireStaff();
+  await requirePlatformAdministrator();
   const translate = await getTranslations('admin');
   const { isConnected, webhookUrl, settings } = getConnectionStatus();
 

@@ -286,9 +286,15 @@
       "overview": "Обзор",
       "conversations": "Переписка",
       "appointments": "Заявки",
+      "clinics": "Клиники",
       "autoReplies": "Автоответы",
       "connection": "Подключение WhatsApp",
       "signOut": "Выйти"
+    },
+    "clinics": {
+      "description": "Выберите клинику, чьи заявки и переписку хотите открыть. Просмотр переписки записывается в журнал.",
+      "chosen": "Открыта",
+      "unpublished": "Не опубликована"
     },
     "overview": {
       "newAppointments": "Новые заявки на приём",

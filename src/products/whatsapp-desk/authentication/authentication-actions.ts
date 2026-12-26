@@ -3,6 +3,7 @@
 import { getLocale } from 'next-intl/server';
 import { headers } from 'next/headers';
 import { redirect } from '@/i18n/navigation';
+import { forgetChosenClinic } from './clinic-access';
 import { isPasswordCorrect, MAXIMUM_PASSWORD_LENGTH, pretendToCheckPassword } from './password-hash';
 import { registerSignInAttempt } from './sign-in-attempts';
 import { emailSchema, findActiveAccount } from './staff-repository';
@@ -38,6 +39,7 @@ export async function signIn(_previousFailure: SignInFailure | null, formData: F
 
 export async function signOut(): Promise<void> {
   await endStaffSession();
+  await forgetChosenClinic();
   redirect({ href: '/admin/sign-in', locale: await getLocale() });
 }
 

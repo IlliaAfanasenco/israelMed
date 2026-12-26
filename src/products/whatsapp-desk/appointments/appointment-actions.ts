@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { changeAppointmentStatus } from '@/core/appointments/appointment-repository';
-import { requireStaff } from '../authentication/staff-session';
+import { requireClinicAccess } from '../authentication/clinic-access';
 import { notifyPatient } from './notify-patient';
 
 const decisionSchema = z.enum(['confirmed', 'declined']);
@@ -14,13 +14,14 @@ export async function answerAppointmentRequest(
   appointmentId: string,
   decision: z.infer<typeof decisionSchema>,
 ): Promise<DecisionResult> {
-  await requireStaff();
+  const { clinic } = await requireClinicAccess();
   const parsedDecision = decisionSchema.parse(decision);
 
   const appointment = await changeAppointmentStatus({
     appointmentId: z.string().parse(appointmentId),
     allowedFrom: parsedDecision === 'confirmed' ? ['new'] : ['new', 'confirmed'],
     newStatus: parsedDecision,
+    owner: { clinicId: clinic.id },
   });
   if (!appointment) return 'alreadyChanged';
 

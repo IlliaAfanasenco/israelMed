@@ -57,25 +57,28 @@ export async function countUpcomingPatientAppointments(
   return result?.total ?? 0;
 }
 
-export async function getAppointmentsByStatus(status?: AppointmentStatus): Promise<Appointment[]> {
+export async function getAppointmentsByStatus(clinicId: string, status?: AppointmentStatus): Promise<Appointment[]> {
   return database
     .select()
     .from(appointments)
-    .where(status ? eq(appointments.status, status) : undefined)
+    .where(and(eq(appointments.clinicId, clinicId), status ? eq(appointments.status, status) : undefined))
     .orderBy(desc(appointments.createdAt))
     .limit(200);
 }
 
-export async function countAppointmentsByStatus(status: AppointmentStatus): Promise<number> {
-  return database.$count(appointments, eq(appointments.status, status));
+export async function countAppointmentsByStatus(clinicId: string, status: AppointmentStatus): Promise<number> {
+  return database.$count(appointments, and(eq(appointments.clinicId, clinicId), eq(appointments.status, status)));
 }
 
-/** Changes the status only when the current one allows it. Returns null if nothing was changed. */
+/**
+ * Changes the status only when the current one allows it and the appointment belongs to the owner.
+ * Returns null if nothing was changed: the answer does not tell whether a foreign appointment exists.
+ */
 export async function changeAppointmentStatus(change: {
   appointmentId: string;
   allowedFrom: AppointmentStatus[];
   newStatus: AppointmentStatus;
-  patientSessionId?: string;
+  owner: { clinicId: string } | { patientSessionId: string };
 }): Promise<Appointment | null> {
   const [appointment] = await database
     .update(appointments)
@@ -84,7 +87,9 @@ export async function changeAppointmentStatus(change: {
       and(
         eq(appointments.id, change.appointmentId),
         inArray(appointments.status, change.allowedFrom),
-        change.patientSessionId ? eq(appointments.patientSessionId, change.patientSessionId) : undefined,
+        'clinicId' in change.owner
+          ? eq(appointments.clinicId, change.owner.clinicId)
+          : eq(appointments.patientSessionId, change.owner.patientSessionId),
       ),
     )
     .returning();
